@@ -46,12 +46,16 @@
 	#define mystrlen strlen
 	#define myfgets fgets
 	#define mystrcmp strcmp
+	// Conversion for a muChar_t string. "%s" would be a char* for wprintf.
+	#define mystrfmt _T("%s")
 #else
 	#define _T(x) L##x
 	#define myprintf wprintf
 	#define mystrlen wcslen
 	#define myfgets fgetws
 	#define mystrcmp wcscmp
+	// Conversion for a muChar_t string. "%s" would be a char* for wprintf.
+	#define mystrfmt _T("%ls")
 #endif
 
 static void CalcBulk(void);
@@ -119,7 +123,7 @@ static muFloat_t* AddVariable(const muChar_t* a_szName, void* pUserData)
 	static muFloat_t afValBuf[PARSER_MAXVARS];  // I don't want dynamic allocation here
 	static int iVal = 0;						// so i used this buffer
 
-	myprintf(_T("Generating new variable \"%s\" (slots left: %d; context pointer: %") PRIxPTR _T(")\n"), a_szName, PARSER_MAXVARS - iVal, (intptr_t)pUserData);
+	myprintf(_T("Generating new variable \"") mystrfmt _T("\" (slots left: %d; context pointer: %") PRIxPTR _T(")\n"), a_szName, PARSER_MAXVARS - iVal, (intptr_t)pUserData);
 
 	afValBuf[iVal] = 0;
 	if (iVal >= PARSER_MAXVARS - 1)
@@ -140,7 +144,7 @@ static void Intro(muParserHandle_t hParser)
 	myprintf(_T(" |  Y Y  \\  |  /  |_> > ___ \\|  | \\/\\___\\\\  ___/ |  | \\/ \n"));
 	myprintf(_T(" |__|_|  /____/|   __(____  /___|  /___  >\\___  >|__|    \n"));
 	myprintf(_T("       \\/      |__|       \\/           \\/     \\/         \n"));
-	myprintf(_T("  Version %s (DLL)\n"), mupGetVersion(hParser));
+	myprintf(_T("  Version ") mystrfmt _T(" (DLL)\n"), mupGetVersion(hParser));
 	myprintf(_T("  (C) 2026 Ingo Berg\n"));
 	myprintf(_T("\n"));
 	myprintf(_T("-----------------------------------------------------------\n"));
@@ -179,8 +183,8 @@ static void OnError(muParserHandle_t hParser)
 {
 	myprintf(_T("\nError:\n"));
 	myprintf(_T("------\n"));
-	myprintf(_T("Message:  \"%s\"\n"), mupGetErrorMsg(hParser));
-	myprintf(_T("Token:    \"%s\"\n"), mupGetErrorToken(hParser));
+	myprintf(_T("Message:  \"") mystrfmt _T("\"\n"), mupGetErrorMsg(hParser));
+	myprintf(_T("Token:    \"") mystrfmt _T("\"\n"), mupGetErrorToken(hParser));
 	myprintf(_T("Position: %d\n"), mupGetErrorPos(hParser));
 	myprintf(_T("Errc:     %d\n"), mupGetErrorCode(hParser));
 }
@@ -207,7 +211,7 @@ static void ListVar(muParserHandle_t a_hParser)
 		muFloat_t* pVar = 0;
 
 		mupGetVar(a_hParser, i, &szName, &pVar);
-		myprintf(_T("Name: %s    Address: [%") PRIxPTR _T("]\n"), szName, (uintptr_t)pVar);
+		myprintf(_T("Name: ") mystrfmt _T("    Address: [%") PRIxPTR _T("]\n"), szName, (uintptr_t)pVar);
 	}
 }
 
@@ -225,7 +229,7 @@ static void ListExprVar(muParserHandle_t a_hParser)
 
 	myprintf(_T("\nExpression variables:\n"));
 	myprintf(_T("---------------------\n"));
-	myprintf(_T("Expression: %s\n"), mupGetExpr(a_hParser));
+	myprintf(_T("Expression: ") mystrfmt _T("\n"), mupGetExpr(a_hParser));
 	myprintf(_T("Number: %d\n"), iNumVar);
 
 	for (i = 0; i < iNumVar; ++i)
@@ -234,7 +238,7 @@ static void ListExprVar(muParserHandle_t a_hParser)
 		muFloat_t* pVar = 0;
 
 		mupGetExprVar(a_hParser, i, &szName, &pVar);
-		myprintf(_T("Name: %s   Address: [%") PRIxPTR _T("]\n"), szName, (intptr_t)pVar);
+		myprintf(_T("Name: ") mystrfmt _T("   Address: [%") PRIxPTR _T("]\n"), szName, (intptr_t)pVar);
 	}
 }
 
@@ -260,7 +264,7 @@ static void ListConst(muParserHandle_t a_hParser)
 		muFloat_t fVal = 0;
 
 		mupGetConst(a_hParser, i, &szName, &fVal);
-		myprintf(_T("  %s = %f\n"), szName, fVal);
+		myprintf(_T("  ") mystrfmt _T(" = %f\n"), szName, fVal);
 	}
 }
 
@@ -346,8 +350,8 @@ static void CalcBulk(void)
 	{
 		myprintf(_T("\nError:\n"));
 		myprintf(_T("------\n"));
-		myprintf(_T("Message:  %s\n"), mupGetErrorMsg(hParser));
-		myprintf(_T("Token:    %s\n"), mupGetErrorToken(hParser));
+		myprintf(_T("Message:  ") mystrfmt _T("\n"), mupGetErrorMsg(hParser));
+		myprintf(_T("Token:    ") mystrfmt _T("\n"), mupGetErrorToken(hParser));
 		myprintf(_T("Position: %d\n"), mupGetErrorPos(hParser));
 		myprintf(_T("Errc:     %d\n"), mupGetErrorCode(hParser));
 		return;

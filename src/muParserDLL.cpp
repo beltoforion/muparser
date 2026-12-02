@@ -122,6 +122,27 @@ constexpr std::size_t count_of(const T& array)
 //---------------------------------------------------------------------------
 
 
+/** \brief Copy a string into the static buffer that is handed back to the caller.
+
+	The buffer is always null terminated, a longer string is truncated. A printf
+	call must not be used for this: the "%s" conversion of the wide character
+	versions consumes a char* on POSIX systems, so passing the wide string there
+	is undefined and cuts the result down to its first character.
+*/
+static const muChar_t* CopyToOutBuf(const muChar_t* a_szSrc)
+{
+	const std::size_t nMax = count_of(s_tmpOutBuf) - 1;
+	std::size_t nLen = std::char_traits<muChar_t>::length(a_szSrc);
+	if (nLen > nMax)
+		nLen = nMax;
+
+	std::char_traits<muChar_t>::copy(s_tmpOutBuf, a_szSrc, nLen);
+	s_tmpOutBuf[nLen] = 0;
+
+	return s_tmpOutBuf;
+}
+
+
 /** \brief Get the parser object from a handle.
 	\throw muError_t if the handle is null.
 
@@ -231,14 +252,7 @@ API_EXPORT(const muChar_t*) mupGetVersion(muParserHandle_t a_hParser)
 {
 	MU_TRY
 		muParser_t* const p(AsParser(a_hParser));
-
-#ifndef _UNICODE
-		snprintf(s_tmpOutBuf, count_of(s_tmpOutBuf), "%s", p->GetVersion().c_str());
-#else
-		swprintf(s_tmpOutBuf, count_of(s_tmpOutBuf), _T("%s"), p->GetVersion().c_str());
-#endif
-
-		return s_tmpOutBuf;
+		return CopyToOutBuf(p->GetVersion().c_str());
 	MU_CATCH
 	return _T("");
 }
@@ -960,15 +974,9 @@ API_EXPORT(const muChar_t*) mupGetExpr(muParserHandle_t a_hParser)
 	MU_TRY
 		muParser_t* const p(AsParser(a_hParser));
 
-		// C# explodes when pMsg is returned directly. For some reason it can't access
-		// the memory where the message lies directly.
-#ifndef _UNICODE
-		snprintf(s_tmpOutBuf, count_of(s_tmpOutBuf), "%s", p->GetExpr().c_str());
-#else
-		swprintf(s_tmpOutBuf, count_of(s_tmpOutBuf), _T("%s"), p->GetExpr().c_str());
-#endif
-
-		return s_tmpOutBuf;
+		// C# explodes when the expression is returned directly. For some reason it
+		// can't access the memory where it lies directly.
+		return CopyToOutBuf(p->GetExpr().c_str());
 	MU_CATCH
 
 	return _T("");
@@ -1318,17 +1326,9 @@ API_EXPORT(const muChar_t*) mupGetErrorMsg(muParserHandle_t a_hParser)
 	if (p == nullptr)
 		return _T("");
 
-	const muChar_t* pMsg = p->exc.GetMsg().c_str();
-
-	// C# explodes when pMsg is returned directly. For some reason it can't access
-	// the memory where the message lies directly.
-#ifndef _UNICODE
-	snprintf(s_tmpOutBuf, count_of(s_tmpOutBuf), "%s", pMsg);
-#else
-	swprintf(s_tmpOutBuf, count_of(s_tmpOutBuf), _T("%s"), pMsg);
-#endif
-
-	return s_tmpOutBuf;
+	// C# explodes when the message is returned directly. For some reason it can't
+	// access the memory where the message lies directly.
+	return CopyToOutBuf(p->exc.GetMsg().c_str());
 }
 
 
@@ -1339,17 +1339,9 @@ API_EXPORT(const muChar_t*) mupGetErrorToken(muParserHandle_t a_hParser)
 	if (p == nullptr)
 		return _T("");
 
-	const muChar_t* pToken = p->exc.GetToken().c_str();
-
-	// C# explodes when pMsg is returned directly. For some reason it can't access
-	// the memory where the message lies directly.
-#ifndef _UNICODE
-	snprintf(s_tmpOutBuf, count_of(s_tmpOutBuf), "%s", pToken);
-#else
-	swprintf(s_tmpOutBuf, count_of(s_tmpOutBuf), _T("%s"), pToken);
-#endif
-
-	return s_tmpOutBuf;
+	// C# explodes when the token is returned directly. For some reason it can't
+	// access the memory where the token lies directly.
+	return CopyToOutBuf(p->exc.GetToken().c_str());
 }
 
 

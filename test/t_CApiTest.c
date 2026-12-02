@@ -6,17 +6,30 @@
 	to the C API must not crash. Calls with a null handle are ignored and
 	return default values, invalid arguments are reported through the
 	regular error mechanism (mupError / mupGetErrorCode).
+
+	The functions returning a string must hand back the whole string in a
+	wide character build as well.
 */
 
 #include <stdio.h>
 #include <stddef.h>
+#include <string.h>
+#if defined(_UNICODE)
+	#include <wchar.h>
+#endif
 
 #include "muParserDLL.h"
 
 #ifndef _UNICODE
 	#define _T(x) x
+	#define mystrlen strlen
+	#define mystrcmp strcmp
+	#define mystrncmp strncmp
 #else
 	#define _T(x) L##x
+	#define mystrlen wcslen
+	#define mystrcmp wcscmp
+	#define mystrncmp wcsncmp
 #endif
 
 /* error codes from mu::EErrorCodes (muParserDef.h) */
@@ -192,10 +205,51 @@ static void TestNullArguments(void)
 	mupRelease(h);
 }
 
+/* The string returning functions must not cut their result short. */
+static void TestStringReturns(void)
+{
+	muFloat_t a = 1, b = 2;
+	const muChar_t* sz = NULL;
+	muParserHandle_t h = mupCreate(muBASETYPE_FLOAT);
+
+	printf("testing string return values...\n");
+
+	if (h == NULL)
+	{
+		printf("  fail: mupCreate returned NULL\n");
+		++s_nFail;
+		return;
+	}
+
+	mupDefineVar(h, _T("a"), &a);
+	mupDefineVar(h, _T("b"), &b);
+
+	CHECK(mystrlen(mupGetVersion(h)) > 1);
+
+	mupSetExpr(h, _T("a+b*2"));
+	CHECK(mupEval(h) == 5);
+	CHECK(!mupError(h));
+
+	/* SetExpr appends a space, so only the start of the expression is compared */
+	sz = mupGetExpr(h);
+	CHECK(mystrlen(sz) >= 5 && mystrncmp(sz, _T("a+b*2"), 5) == 0);
+
+	/* too many parameters for sin, the error token is the function name */
+	mupSetExpr(h, _T("sin(1,2)"));
+	mupEval(h);
+	CHECK(mupError(h));
+	CHECK(mystrcmp(mupGetErrorToken(h), _T("sin")) == 0);
+	CHECK(mystrlen(mupGetErrorMsg(h)) > 1);
+
+	mupRelease(h);
+}
+
+
 int main(void)
 {
 	TestNullHandle();
 	TestNullArguments();
+	TestStringReturns();
 
 	if (s_nFail == 0)
 		printf("C API tests passed\n");
