@@ -167,6 +167,9 @@ static value_type* AddVariable(const char_type* a_szName, void* a_pUserData)
 	static value_type afValBuf[100];
 	static int iVal = -1;
 
+	if (iVal >= 99)
+		throw mu::ParserError(_T("Variable buffer overflow."));
+
 	++iVal;
 
 	mu::console()
@@ -177,11 +180,7 @@ static value_type* AddVariable(const char_type* a_szName, void* a_pUserData)
 		<< std::hex << a_pUserData << endl;
 
 	afValBuf[iVal] = 0;
-
-	if (iVal >= 99)
-		throw mu::ParserError(_T("Variable buffer overflow."));
-	else
-		return &afValBuf[iVal];
+	return &afValBuf[iVal];
 }
 
 
