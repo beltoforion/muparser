@@ -12,8 +12,8 @@ project(muParserProject)
 
 # Bump versions on release
 set(MUPARSER_VERSION_MAJOR 2)
-set(MUPARSER_VERSION_MINOR 3)
-set(MUPARSER_VERSION_PATCH 6)
+set(MUPARSER_VERSION_MINOR 4)
+set(MUPARSER_VERSION_PATCH 0)
 set(MUPARSER_VERSION ${MUPARSER_VERSION_MAJOR}.${MUPARSER_VERSION_MINOR}.${MUPARSER_VERSION_PATCH})
 
 # Build options
@@ -77,7 +77,8 @@ endif()
 
 set_target_properties(muparser PROPERTIES
     VERSION ${MUPARSER_VERSION}
-    SOVERSION ${MUPARSER_VERSION_MAJOR}
+    # Patch releases keep the binary interface, a new minor version may change it.
+    SOVERSION ${MUPARSER_VERSION_MAJOR}.${MUPARSER_VERSION_MINOR}
 )
 
 if(ENABLE_SAMPLES)

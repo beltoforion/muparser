@@ -7,8 +7,12 @@ muparser - fast math parser library
 
 ![title](https://github.com/beltoforion/muparser/assets/2202567/fbeb2347-9884-4dd7-a3c9-112b605d7390)
 
-Change Notes for Revision 2.3.6 (2026-11-10)
+Change Notes for Revision 2.4.0 (2026-11-10)
 ===========================
+
+  ABI Change:
+  -----------
+  - The binary interface of the C++ classes changed (https://github.com/beltoforion/muparser/pull/188). Programs using the C++ interface of the shared library must be recompiled. The soname now includes the minor version (libmuparser.so.2.4); patch releases keep the binary interface, a new minor version may change it. The C API (muParserDLL.h) is not affected.
   
   Changes:
   -----------
