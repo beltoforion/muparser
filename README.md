@@ -7,10 +7,10 @@ muparser - fast math parser library
 
 ![title](https://github.com/beltoforion/muparser/assets/2202567/fbeb2347-9884-4dd7-a3c9-112b605d7390)
 
-Change Notes for Revision 2.4.0 (2026-11-10)
+Change Notes for Revision 2.4.0 (pre-release)
 ===========================
 
-  This release replaces the release candidates v2.3.6-rc1 and v2.3.6-rc2. A version 2.3.6 was never released.
+  The current pre-release is [v2.4.0-rc1](https://github.com/beltoforion/muparser/releases/tag/v2.4.0-rc1). The release formerly planned as 2.3.6 is now 2.4.0, because the C++ ABI changed (see below). It replaces the release candidates v2.3.6-rc1 and v2.3.6-rc2; a version 2.3.6 was never released.
 
   ABI Change:
   -----------
