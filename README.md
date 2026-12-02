@@ -31,6 +31,7 @@ Change Notes for Revision 2.4.0 (2026-11-10)
   - Issue https://github.com/beltoforion/muparser/pull/183: Fixed a heap over-read in ParserTokenReader::IsOprt when a user defined binary operator of four or more characters was checked near the end of the expression.
   - Issue https://github.com/beltoforion/muparser/pull/184: Eval(int&) and mupEvalMulti ran incomplete bytecode left behind by a failed parse when called again on the same expression, reading past the end of the value stack. Eval(int&) directly after GetUsedVar() now reports undefined variables instead of evaluating them as 0.
   - Issue https://github.com/beltoforion/muparser/pull/186: Fixed data races on the locale shared by all parser instances (SetDecSep, SetThousandsSep, ResetLocale) and on the random number generator of rnd().
+  - Issue https://github.com/beltoforion/muparser/pull/188: SetByteCode kept the stack buffer and the number of results of the previously evaluated expression, so evaluating restored bytecode could read past the end of the value stack.
 
   Bug Fixes:
   -----------
@@ -40,6 +41,8 @@ Change Notes for Revision 2.4.0 (2026-11-10)
   - Issue https://github.com/beltoforion/muparser/issues/180: Parser::Diff now restores the differentiation variable if the evaluation throws. Previously the variable was left at one of the stencil points.
   - Issue https://github.com/beltoforion/muparser/issues/179: ParserInt read past a "0x" without hex digits and swallowed a following sign (i.e. "5*0x+2" evaluated to 10). Such literals are now rejected with an unexpected token error.
   - Issue https://github.com/beltoforion/muparser/issues/181: The ecUNARY_PLUS_IN_FRONT_OF_FUNCTION error reported an empty token instead of the function name.
+  - Issue https://github.com/beltoforion/muparser/pull/189: mupGetVersion, mupGetExpr, mupGetErrorMsg and mupGetErrorToken returned only the first character in wide character builds on Linux and macOS.
+  - Issue https://github.com/beltoforion/muparser/pull/190: Fixed an out-of-bounds write in AddVariable of example1.
 
   Fixed Compiler Warnings and Errors:
   -----------

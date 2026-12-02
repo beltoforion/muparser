@@ -102,6 +102,17 @@ Rev 2.4.0: 10.11.2026
    * Fix for #181 (https://github.com/beltoforion/muparser/issues/181):
      The ecUNARY_PLUS_IN_FRONT_OF_FUNCTION error reported an empty token. It now
      reports the function name.
+   * Fix for #188 (https://github.com/beltoforion/muparser/pull/188):
+     SetByteCode kept the stack buffer and the number of results of the expression
+     the parser evaluated before. Evaluating the restored bytecode could read past
+     the end of the value stack, or failed with ecINTERNAL_ERROR in a fresh parser.
+     The number of results is now stored with the bytecode, SetByteCode rejects
+     bytecode that was not stored after a successful parse.
+   * Fix for #189 (https://github.com/beltoforion/muparser/pull/189):
+     mupGetVersion, mupGetExpr, mupGetErrorMsg and mupGetErrorToken returned only
+     the first character in wide character builds on Linux and macOS.
+   * Fix for #190 (https://github.com/beltoforion/muparser/pull/190):
+     Out-of-bounds write in AddVariable of example1.
 
 
 Rev 2.3.5: 13.12.2024
