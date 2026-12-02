@@ -15,6 +15,9 @@ History:
 
 Rev 2.4.0: 10.11.2026
 ---------------------
+  This release replaces the release candidates v2.3.6-rc1 and v2.3.6-rc2.
+  A version 2.3.6 was never released.
+
   ABI:
    * The binary interface of the C++ classes changed (#188: ParserByteCode got a
      new member, so the size of Parser changed as well). Programs using the C++
