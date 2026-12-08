@@ -489,6 +489,10 @@ namespace mu
 			iStat += EqnTestInt(_T("9 % 4"), 1, true);
 			iStat += EqnTestInt(_T("if(5%2,1,0)"), 1, true);
 			iStat += EqnTestInt(_T("if(4%2,1,0)"), 0, true);
+			iStat += EqnTestInt(_T("if(2,7,9)"), 7, true);
+			iStat += EqnTestInt(_T("if(-1,7,9)"), 7, true);
+			iStat += EqnTestInt(_T("2?7:9"), 7, true);
+			iStat += EqnTestInt(_T("-1?7:9"), 7, true);
 			iStat += EqnTestInt(_T("-10+1"), -9, true);
 			iStat += EqnTestInt(_T("1+2*3"), 7, true);
 			iStat += EqnTestInt(_T("const1 != const2"), 1, true);
