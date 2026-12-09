@@ -919,7 +919,7 @@ namespace mu
 		m_iPos = iEnd;
 
 		// Call the variable factory in order to let it define a new parser variable
-		m_iSynFlags = noVAL | noVAR | noFUN | noBO | noPOSTOP | noINFIXOP | noSTR;
+		m_iSynFlags = noVAL | noVAR | noFUN | noBO | noINFIXOP | noSTR;
 		return true;
 	}
 

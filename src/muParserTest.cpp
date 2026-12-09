@@ -866,6 +866,38 @@ namespace mu
 				iStat += 1;
 			}
 
+			// A postfix operator may follow a variable that is not defined yet, just
+			// like it may follow a defined variable.
+			try
+			{
+				mu::Parser p;
+				p.DefinePostfixOprt(_T("{m}"), Milli);
+				p.SetExpr(_T("undef1{m}+undef2"));
+				if (p.GetUsedVar().size() != 2)
+					throw false;
+			}
+			catch (...)
+			{
+				mu::console() << _T("\n  fail: GetUsedVar() with a postfix operator after an undefined variable");
+				iStat += 1;
+			}
+
+			try
+			{
+				value_type fVal = 2000;
+				mu::Parser p;
+				p.DefinePostfixOprt(_T("{m}"), Milli);
+				p.SetVarFactory([](const char_type*, void* pUserData) { return static_cast<value_type*>(pUserData); }, &fVal);
+				p.SetExpr(_T("x{m}"));
+				if (p.Eval() != 2)
+					throw false;
+			}
+			catch (...)
+			{
+				mu::console() << _T("\n  fail: postfix operator after a variable created by the variable factory");
+				iStat += 1;
+			}
+
 			if (iStat == 0)
 				mu::console() << _T("passed") << endl;
 			else
