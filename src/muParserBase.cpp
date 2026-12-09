@@ -1394,6 +1394,16 @@ namespace mu
 
 		ReInit();
 
+		// A parse that fails must not leave its half finished program behind. Depending on
+		// where it stopped the bytecode has no cmEND terminator or holds an if-then-else
+		// jump whose offset was never resolved, and GetByteCode() would hand that out.
+		struct ByteCodeGuard
+		{
+			ParserByteCode* m_pRPN;
+			bool m_bComplete;
+			~ByteCodeGuard() { if (!m_bComplete) m_pRPN->clear(); }
+		} bytecodeGuard{ &m_vRPN, false };
+
 		// The outermost counter counts the number of separated items
 		// such as in "a=10,b=20,c=c+a"
 		stArgCount.push(1);
@@ -1639,6 +1649,8 @@ namespace mu
 		}
 
 		m_vStackBuffer.resize(m_vRPN.GetMaxStackSize() * s_MaxNumOpenMPThreads);
+
+		bytecodeGuard.m_bComplete = true;
 	}
 
 	//---------------------------------------------------------------------------
