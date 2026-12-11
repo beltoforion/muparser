@@ -236,6 +236,54 @@ namespace mu
 				iStat += 1;  // this is not supposed to happen
 			}
 
+			// A parse that failed must not leave its bytecode behind. GetByteCode() would
+			// hand out a program without a cmEND terminator or with an unresolved
+			// if-then-else jump and evaluating it reads past the end of the bytecode.
+			try
+			{
+				const string_type sExpr[] = { _T("0 ? a+b+a+b"), _T("a+b+)") };
+
+				for (int i = 0; i < 2; ++i)
+				{
+					Parser p1;
+					p1.DefineVar(_T("a"), &afVal[0]);
+					p1.DefineVar(_T("b"), &afVal[1]);
+					p1.SetExpr(_T("a+b"));
+					p1.Eval();
+
+					try
+					{
+						p1.SetExpr(sExpr[i]);
+						p1.Eval();
+						iStat += 1;  // not supposed to reach this
+					}
+					catch (ParserError&)
+					{
+						// failure is expected...
+					}
+
+					if (p1.GetByteCode().GetSize() != 0)
+						iStat += 1;
+
+					try
+					{
+						Parser p2;
+						p2.DefineVar(_T("a"), &afVal[0]);
+						p2.DefineVar(_T("b"), &afVal[1]);
+						p2.SetByteCode(p1.GetByteCode());
+						iStat += 1;  // not supposed to reach this
+					}
+					catch (ParserError&)
+					{
+						// failure is expected...
+					}
+				}
+			}
+			catch (...)
+			{
+				iStat += 1;  // this is not supposed to happen
+			}
+
 			if (iStat == 0)
 				mu::console() << _T("passed") << endl;
 			else
