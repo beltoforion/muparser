@@ -93,7 +93,22 @@ namespace mu
 		if (iEnd == (stringstream_type::pos_type) - 1)
 			return 0;
 
-		*a_iPos += (int)iEnd;
+		// num_get reads an "e"/"E" and the sign behind it even when no exponent
+		// digits follow. The conversion stops at the "e" in that case, so fVal is
+		// already the mantissa and those characters still belong to the expression.
+		// Handing them back keeps an operator written behind them from being dropped.
+		int iLen = (int)iEnd;
+
+		if (iLen > 0 && (a_szExpr[iLen - 1] == _T('+') || a_szExpr[iLen - 1] == _T('-')))
+			--iLen;
+
+		if (iLen > 0 && (a_szExpr[iLen - 1] == _T('e') || a_szExpr[iLen - 1] == _T('E')))
+			--iLen;
+
+		if (iLen <= 0)
+			return 0;
+
+		*a_iPos += iLen;
 		*a_fVal = fVal;
 		return 1;
 #endif		

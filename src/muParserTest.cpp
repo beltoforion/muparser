@@ -727,6 +727,10 @@ namespace mu
 			iStat += ThrowTest(_T("1+-+sin(2)"), ecUNEXPECTED_OPERATOR);  // too many signs
 			iStat += ThrowTest(_T("(sin(8)),"), ecUNEXPECTED_EOF);        // incomplete hex definition
 			iStat += ThrowTest(_T("a{m},"), ecUNEXPECTED_EOF);            // incomplete hex definition
+			iStat += ThrowTest(_T("2e"), ecUNEXPECTED_VAR);               // exponent without digits
+			iStat += ThrowTest(_T("2E+"), ecUNEXPECTED_VAR);              // exponent without digits
+			iStat += ThrowTest(_T("2e*3"), ecUNEXPECTED_VAR);             // exponent without digits in front of an operator
+			iStat += ThrowTest(_T("1+2e-"), ecUNEXPECTED_VAR);            // exponent without digits behind a sign
 
 			iStat += EqnTest(_T("(1+ 2*a)"), 3, true);   // Spaces within formula
 			iStat += EqnTest(_T("sqrt((4))"), 2, true);  // Multiple brackets
@@ -735,6 +739,9 @@ namespace mu
 			iStat += EqnTest(_T("sqrt(a+(3))"), 2, true);// Multiple brackets
 			iStat += EqnTest(_T("sqrt((3)+a)"), 2, true);// Multiple brackets
 			iStat += EqnTest(_T("order(1,2)"), 1, true); // May not cause name collision with operator "or"
+			iStat += EqnTest(_T("2e3"), 2000, true);    // exponent
+			iStat += EqnTest(_T("2e+3"), 2000, true);   // exponent with a positive sign
+			iStat += EqnTest(_T("2e-3"), 0.002, true);  // exponent with a negative sign
 			iStat += EqnTest(_T("(2+"), 0, false);       // missing closing bracket 
 			iStat += EqnTest(_T("2++4"), 0, false);      // unexpected operator
 			iStat += EqnTest(_T("2+-4"), 0, false);      // unexpected operator
