@@ -812,6 +812,15 @@ namespace mu
 			iStat += ThrowTest(_T("(sin(8)),"), ecUNEXPECTED_EOF);        // incomplete hex definition
 			iStat += ThrowTest(_T("a{m},"), ecUNEXPECTED_EOF);            // incomplete hex definition
 
+			// #196: an exponent without digits is not a number; the operator behind it must not be swallowed
+			iStat += ThrowTest(_T("2e"), ecUNASSIGNABLE_TOKEN);
+			iStat += ThrowTest(_T("2E+"), ecUNASSIGNABLE_TOKEN);
+			iStat += ThrowTest(_T("2e*3"), ecUNASSIGNABLE_TOKEN);          // must not evaluate to 6
+			iStat += ThrowTest(_T("1+2e-"), ecUNASSIGNABLE_TOKEN);         // must not evaluate to 3
+			iStat += EqnTest(_T("2e3"), 2000, true);
+			iStat += EqnTest(_T("2e+3"), 2000, true);
+			iStat += EqnTest(_T("2e-3"), 0.002, true);
+
 			iStat += EqnTest(_T("(1+ 2*a)"), 3, true);   // Spaces within formula
 			iStat += EqnTest(_T("sqrt((4))"), 2, true);  // Multiple brackets
 			iStat += EqnTest(_T("sqrt((2)+2)"), 2, true);// Multiple brackets
