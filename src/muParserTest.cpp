@@ -236,6 +236,38 @@ namespace mu
 				iStat += 1;  // this is not supposed to happen
 			}
 
+			// A variable factory returning a null pointer must fail with ecINVALID_VAR_PTR
+			// like DefineVar does. The pointer must neither reach the bytecode, where
+			// evaluating the expression would dereference it, nor the variable table.
+			try
+			{
+				Parser p1;
+				p1.SetVarFactory(NullVarFactory, nullptr);
+
+				const string_type sExpr[] = { _T("a"), _T("a+1"), _T("a=1"), _T("sin(a)"), _T("a ? 1 : 2") };
+				for (int i = 0; i < 5; ++i)
+				{
+					try
+					{
+						p1.SetExpr(sExpr[i]);
+						p1.Eval();
+						iStat += 1;  // not supposed to reach this
+					}
+					catch (ParserError& e)
+					{
+						if (e.GetCode() != ecINVALID_VAR_PTR)
+							iStat += 1;
+					}
+				}
+
+				if (p1.GetVar().size() != 0)
+					iStat += 1;  // the variable must not have been defined
+			}
+			catch (...)
+			{
+				iStat += 1;  // this is not supposed to happen
+			}
+
 			if (iStat == 0)
 				mu::console() << _T("passed") << endl;
 			else

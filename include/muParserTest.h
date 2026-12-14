@@ -89,6 +89,9 @@ namespace mu
 			static value_type add(value_type v1, value_type v2) { return v1 + v2; }
 			static value_type land(value_type v1, value_type v2) { return (int)v1 & (int)v2; }
 
+			// Variable factory that fails to create a variable
+			static value_type* NullVarFactory(const char_type*, void*) { return nullptr; }
+
 
 			static value_type FirstArg(const value_type* a_afArg, int a_iArgc)
 			{
