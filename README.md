@@ -34,6 +34,8 @@ Change Notes for Revision 2.4.0 (pre-release)
   - Issue https://github.com/beltoforion/muparser/pull/184: Eval(int&) and mupEvalMulti ran incomplete bytecode left behind by a failed parse when called again on the same expression, reading past the end of the value stack. Eval(int&) directly after GetUsedVar() now reports undefined variables instead of evaluating them as 0.
   - Issue https://github.com/beltoforion/muparser/pull/186: Fixed data races on the locale shared by all parser instances (SetDecSep, SetThousandsSep, ResetLocale) and on the random number generator of rnd().
   - Issue https://github.com/beltoforion/muparser/pull/188: SetByteCode kept the stack buffer and the number of results of the previously evaluated expression, so evaluating restored bytecode could read past the end of the value stack.
+  - Issue https://github.com/beltoforion/muparser/pull/191: A variable factory returning a null pointer defined a variable with a null pointer, so expressions like "a=1" or "sin(a)" crashed with a null pointer access. The parser now reports ecINVALID_VAR_PTR and does not define the variable.
+  - Issue https://github.com/beltoforion/muparser/pull/195: GetByteCode returned the incomplete bytecode of a failed parse; restoring it with SetByteCode and evaluating it could read past the end of the bytecode. A failed parse now leaves empty bytecode, which SetByteCode rejects.
 
   Bug Fixes:
   -----------
@@ -45,6 +47,9 @@ Change Notes for Revision 2.4.0 (pre-release)
   - Issue https://github.com/beltoforion/muparser/issues/181: The ecUNARY_PLUS_IN_FRONT_OF_FUNCTION error reported an empty token instead of the function name.
   - Issue https://github.com/beltoforion/muparser/pull/189: mupGetVersion, mupGetExpr, mupGetErrorMsg and mupGetErrorToken returned only the first character in wide character builds on Linux and macOS.
   - Issue https://github.com/beltoforion/muparser/pull/190: Fixed an out-of-bounds write in AddVariable of example1.
+  - Issue https://github.com/beltoforion/muparser/pull/192: Fixed an out-of-bounds write in Calc of example2 for an input line starting with a null character. The last character of an input without a trailing newline is no longer cut off.
+  - Issue https://github.com/beltoforion/muparser/pull/193: ParserInt: The function "if" treated only a condition of 1 as true (i.e. "if(2,7,9)" returned 9). Every nonzero condition is now true, as it is for the ternary operator.
+  - Issue https://github.com/beltoforion/muparser/pull/194: A postfix operator following an undefined variable was rejected with an unexpected token error. This affected GetUsedVar() and the first evaluation of an expression whose variables are created by a variable factory.
 
   Fixed Compiler Warnings and Errors:
   -----------

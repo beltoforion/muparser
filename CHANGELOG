@@ -116,6 +116,27 @@ Rev 2.4.0: 10.11.2026
      the first character in wide character builds on Linux and macOS.
    * Fix for #190 (https://github.com/beltoforion/muparser/pull/190):
      Out-of-bounds write in AddVariable of example1.
+   * Fix for #191 (https://github.com/beltoforion/muparser/pull/191):
+     A variable factory returning a null pointer defined a variable with a null
+     pointer. Expressions like "a=1", "sin(a)" or "a ? 1 : 2" then crashed with a
+     null pointer access. The parser now reports ecINVALID_VAR_PTR and does not
+     define the variable.
+   * Fix for #192 (https://github.com/beltoforion/muparser/pull/192):
+     Out-of-bounds write in Calc of example2 for an input line starting with a
+     null character. The last character of an input without a trailing newline
+     is no longer cut off.
+   * Fix for #193 (https://github.com/beltoforion/muparser/pull/193):
+     ParserInt: The function "if" treated only a condition of 1 as true, i.e.
+     "if(2,7,9)" returned 9. Every nonzero condition is now true, as it is for
+     the ternary operator.
+   * Fix for #194 (https://github.com/beltoforion/muparser/pull/194):
+     A postfix operator following an undefined variable was rejected with an
+     unexpected token error. This affected GetUsedVar() and the first evaluation
+     of an expression whose variables are created by a variable factory.
+   * Fix for #195 (https://github.com/beltoforion/muparser/pull/195):
+     GetByteCode returned the incomplete bytecode of a failed parse. Restoring it
+     with SetByteCode and evaluating it could read past the end of the bytecode.
+     A failed parse now leaves empty bytecode, which SetByteCode rejects.
 
 
 Rev 2.3.5: 13.12.2024
