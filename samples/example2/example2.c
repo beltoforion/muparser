@@ -376,6 +376,7 @@ static void Calc(void)
 	muFloat_t fVal = 0,
 		afVarVal[] = { 1, 2 }; // Values of the parser variables
 	muParserHandle_t hParser;
+	size_t nLen;
 
 	hParser = mupCreate(muBASETYPE_FLOAT);              // initialize the parser
 	Intro(hParser);
@@ -426,7 +427,12 @@ static void Calc(void)
 
 	while (myfgets(szLine, 99, stdin))
 	{
-		szLine[mystrlen(szLine) - 1] = 0; // overwrite the newline
+		// Overwrite the newline if there is one. myfgets returns a line of length
+		// zero for a line that starts with a null character, and the last line of
+		// a stream needs no newline at all, so the length is checked first.
+		nLen = mystrlen(szLine);
+		if (nLen > 0 && szLine[nLen - 1] == _T('\n'))
+			szLine[nLen - 1] = 0;
 
 		switch (CheckKeywords(szLine, hParser))
 		{
