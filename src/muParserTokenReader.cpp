@@ -939,23 +939,18 @@ namespace mu
 		if (m_strFormula[m_iPos] != '"')
 			return false;
 
-		string_type strBuf(&m_strFormula[(std::size_t)m_iPos + 1]);
-		std::size_t iEnd(0), iSkip(0);
-
-		// parser over escaped '\"' end replace them with '"'
-		for (iEnd = strBuf.find(_T('\"')); iEnd != string_type::npos; iEnd = strBuf.find(_T('\"'), iEnd))
+		string_type strTok;
+		std::size_t pos = (std::size_t)m_iPos + 1;
+		while (m_strFormula[pos] != '"')
 		{
-			if (iEnd==0 || strBuf[iEnd - 1] != '\\') 
-				break;
+			if (m_strFormula[pos] == '\0')
+				Error(ecUNTERMINATED_STRING, m_iPos, _T("\""));
 
-			strBuf.replace(iEnd - 1, 2, _T("\""));
-			iSkip++;
+			// Only a backslash immediately before a quote is an escape.
+			if (m_strFormula[pos] == '\\' && m_strFormula[pos + 1] == '"')
+				++pos;
+			strTok += m_strFormula[pos++];
 		}
-
-		if (iEnd == string_type::npos)
-			Error(ecUNTERMINATED_STRING, m_iPos, _T("\""));
-
-		string_type strTok(strBuf.begin(), strBuf.begin() + iEnd);
 
 		if (m_iSynFlags & noSTR)
 			Error(ecUNEXPECTED_STR, m_iPos, strTok);
@@ -963,7 +958,7 @@ namespace mu
 		m_pParser->m_vStringBuf.push_back(strTok); // Store string in internal buffer
 		a_Tok.SetString(strTok, m_pParser->m_vStringBuf.size()-1);
 
-		m_iPos += (int)strTok.length() + 2 + (int)iSkip;  // +2 for quotes; +iSkip for escape characters 
+		m_iPos = (int)pos + 1;
 		m_iSynFlags = noANY ^ (noARG_SEP | noBC | noOPT | noEND);
 
 		return true;
