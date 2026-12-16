@@ -29,6 +29,7 @@
 #include "muParserBytecode.h"
 
 #include <algorithm>
+#include <cmath>
 #include <string>
 #include <stack>
 #include <vector>
@@ -293,6 +294,18 @@ namespace mu
 						(m_vRPN[sz - 1].Cmd == cmVARMUL && m_vRPN[sz - 2].Cmd == cmVAL))
 					{
 						// Optimization: 2*(3*b+1) or (3*b+1)*2 -> 6*b+2
+						//
+						// The multiplicand and the offset are scaled separately. A zero
+						// multiplicand or offset times an infinite factor gives nan, while
+						// multiplying during the evaluation gives +/-inf. Leave a factor
+						// that is not finite to the evaluation.
+						const value_type fFactor = (m_vRPN[sz - 1].Cmd == cmVAL)
+							? m_vRPN[sz - 1].Val.data2
+							: m_vRPN[sz - 2].Val.data2;
+
+						if (!std::isfinite(fFactor))
+							break;
+
 						m_vRPN[sz - 2].Cmd = cmVARMUL;
 						m_vRPN[sz - 2].Val.ptr = m_vRPN[sz - 2].Val.ptr ? m_vRPN[sz - 2].Val.ptr : m_vRPN[sz - 1].Val.ptr;
 						if (m_vRPN[sz - 1].Cmd == cmVAL)
