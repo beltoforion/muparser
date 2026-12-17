@@ -371,6 +371,46 @@ namespace mu
 				iStat += 1;  // this is not supposed to happen 
 			}
 
+			// Folding a multiplicand/offset pair with an infinite factor must not turn
+			// the result into nan. The optimized and the unoptimized evaluation have to
+			// agree for these.
+			try
+			{
+				value_type fVar = 1.5;
+				Parser pOpt, pRef;
+				pOpt.DefineVar(_T("a"), &fVar);
+				pRef.DefineVar(_T("a"), &fVar);
+				pRef.EnableOptimizer(false);
+
+				const char_type* szExpr[] = {
+					_T("2*a*(1e300*1e300)"),
+					_T("(1e300*1e300)*(2*a)"),
+					_T("(0-a)*(1e300*1e300)"),
+					_T("(0*a+2)*(1e300*1e300)")
+				};
+
+				for (std::size_t i = 0; i < sizeof(szExpr) / sizeof(szExpr[0]); ++i)
+				{
+					pOpt.SetExpr(szExpr[i]);
+					pRef.SetExpr(szExpr[i]);
+
+					const value_type fOpt = pOpt.Eval();
+					const value_type fRef = pRef.Eval();
+
+					if (fOpt != fRef)
+					{
+						mu::console() << _T("\n  fail: ") << szExpr[i]
+							<< _T(" (optimizer: ") << fOpt
+							<< _T(", no optimizer: ") << fRef << _T(")");
+						iStat += 1;
+					}
+				}
+			}
+			catch (...)
+			{
+				iStat += 1;  // this is not supposed to happen 
+			}
+
 			if (iStat == 0)
 				mu::console() << _T("passed") << endl;
 			else
