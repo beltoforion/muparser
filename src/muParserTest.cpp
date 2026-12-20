@@ -429,6 +429,8 @@ namespace mu
 
 			// multiple strings in the same expression
 			iStat += EqnTest(_T("strlen(\"1\")+strlen(\"11\")"), 3, true);
+			iStat += EqnTest(_T("strlen(\"\\\"\\\"a\\\"\")+strlen(\"b\")"), 5, true);
+			iStat += EqnTest(_T("strlen(\"a\\b\")"), 3, true);
 			iStat += EqnTest(_T("strlen(\"1\")+strlen(\"22\")++strlen(\"333\")"), 6, true);
 
 			// string constants
@@ -1510,6 +1512,7 @@ namespace mu
 			iStat += ThrowTest(_T("\"abcd\"+100"), ecSTR_RESULT);
 			iStat += ThrowTest(_T("\"a\"+\"b\""), ecSTR_RESULT);
 			iStat += ThrowTest(_T("strfun1(\"100\",3)"), ecTOO_MANY_PARAMS);
+			iStat += ThrowTest(_T("strlen(\"abc\\\")"), ecUNTERMINATED_STRING);
 			iStat += ThrowTest(_T("strfun2(\"100\",3,5)"), ecTOO_MANY_PARAMS);
 			iStat += ThrowTest(_T("strfun3(\"100\",3,5,6)"), ecTOO_MANY_PARAMS);
 			iStat += ThrowTest(_T("strfun2(\"100\")"), ecTOO_FEW_PARAMS);
