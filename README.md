@@ -21,6 +21,7 @@ Change Notes for Revision 2.4.0 (pre-release)
   - Issue https://github.com/beltoforion/muparser/issues/161: Add HasFun function added to query the existance of a function under a given name.
   - Issue https://github.com/beltoforion/muparser/issues/93: Add cotangent function
   - Issue https://github.com/beltoforion/muparser/issues/158: Add callback type multstrfun_type for functions taking a string constant followed by a variable number of numeric arguments (at least one), i.e. printf("x={0}, y={1}", a, b).
+  - Issue https://github.com/beltoforion/muparser/pull/197: String literals are scanned in a single pass. Parsing a literal with many escaped quotes no longer takes quadratic time.
 
   Security Fixes:
   -----------
@@ -50,6 +51,8 @@ Change Notes for Revision 2.4.0 (pre-release)
   - Issue https://github.com/beltoforion/muparser/pull/192: Fixed an out-of-bounds write in Calc of example2 for an input line starting with a null character. The last character of an input without a trailing newline is no longer cut off.
   - Issue https://github.com/beltoforion/muparser/pull/193: ParserInt: The function "if" treated only a condition of 1 as true (i.e. "if(2,7,9)" returned 9). Every nonzero condition is now true, as it is for the ternary operator.
   - Issue https://github.com/beltoforion/muparser/pull/194: A postfix operator following an undefined variable was rejected with an unexpected token error. This affected GetUsedVar() and the first evaluation of an expression whose variables are created by a variable factory.
+  - Issue https://github.com/beltoforion/muparser/pull/198: The optimizer returned nan for a product of a variable term and an infinite constant (i.e. "2*a*(1e300*1e300)"), where the evaluation without optimizer returns inf. A factor that is not finite is now multiplied at run time.
+  - Issue https://github.com/beltoforion/muparser/pull/199: ParserInt: The operator "^" and the function "sum" returned values outside the integer range (i.e. "2^31" or "sum(2000000000,2000000000)"), and "^" returned fractions for negative exponents. Both now throw ecDOMAIN_ERROR if the result is not an integer that fits into an int.
 
   Fixed Compiler Warnings and Errors:
   -----------

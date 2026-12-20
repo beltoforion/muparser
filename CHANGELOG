@@ -39,6 +39,10 @@ Rev 2.4.0: 10.11.2026
      New callback type multstrfun_type for functions taking a string constant
      followed by a variable number of numeric arguments (at least one), i.e.
      printf("x={0}, y={1}", a, b).
+   * Fix for #197 (https://github.com/beltoforion/muparser/pull/197):
+     String literals are scanned in a single pass. Parsing a literal with many
+     escaped quotes took quadratic time, because the remaining expression was
+     copied once per literal and shifted once per escaped quote.
 
   Fixes:
    * Fix for #167 (https://github.com/beltoforion/muparser/pull/167):
@@ -137,6 +141,15 @@ Rev 2.4.0: 10.11.2026
      GetByteCode returned the incomplete bytecode of a failed parse. Restoring it
      with SetByteCode and evaluating it could read past the end of the bytecode.
      A failed parse now leaves empty bytecode, which SetByteCode rejects.
+   * Fix for #198 (https://github.com/beltoforion/muparser/pull/198):
+     The optimizer returned nan for a product of a variable term and an infinite
+     constant, i.e. "2*a*(1e300*1e300)", where the evaluation without optimizer
+     returns inf. A factor that is not finite is now multiplied at run time.
+   * Fix for #199 (https://github.com/beltoforion/muparser/pull/199):
+     ParserInt: The operator "^" and the function "sum" returned values outside
+     the integer range, i.e. "2^31" or "sum(2000000000,2000000000)", and "^"
+     returned fractions for negative exponents ("2^-1" gave 0.5). Both now throw
+     ecDOMAIN_ERROR if the result is not an integer that fits into an int.
 
 
 Rev 2.3.5: 13.12.2024
