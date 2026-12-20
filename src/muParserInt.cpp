@@ -124,7 +124,16 @@ namespace mu
 
 	value_type ParserInt::Pow(value_type v1, value_type v2)
 	{
-		return std::pow((double)Round(v1), (double)Round(v2));
+		// std::pow works in double: a negative exponent gives a fraction and a large
+		// exponent a value that no longer fits an int. Neither is a result this parser
+		// can represent, so both are reported like any other out of range result.
+		const double r = std::pow((double)Round(v1), (double)Round(v2));
+
+		if (!(r >= static_cast<double>(INT_MIN) && r <= static_cast<double>(INT_MAX)) ||
+			r != std::floor(r))
+			throw ParserError(ecDOMAIN_ERROR);
+
+		return static_cast<value_type>(r);
 	}
 
 
@@ -142,11 +151,14 @@ namespace mu
 		if (!a_iArgc)
 			throw ParserError(_T("too few arguments for function sum."));
 
-		value_type fRes = 0;
+		long long r = 0;
 		for (int i = 0; i < a_iArgc; ++i)
-			fRes += a_afArg[i];
+			r += Round(a_afArg[i]);
 
-		return fRes;
+		if (r > INT_MAX || r < INT_MIN)
+			throw ParserError(ecDOMAIN_ERROR);
+
+		return static_cast<value_type>(r);
 	}
 
 

@@ -643,6 +643,16 @@ namespace mu
 			iStat += ThrowTestInt(_T("8 >> 100"), ecDOMAIN_ERROR);
 			iStat += ThrowTestInt(_T("8 << -1"), ecDOMAIN_ERROR);
 
+			// The result of ^ and of sum must stay inside the integer range, just like
+			// the result of every other operator of this parser.
+			iStat += EqnTestInt(_T("2^30"), 1073741824, true);
+			iStat += ThrowTestInt(_T("2^31"), ecDOMAIN_ERROR);
+			iStat += ThrowTestInt(_T("2^100"), ecDOMAIN_ERROR);
+			iStat += ThrowTestInt(_T("2^-1"), ecDOMAIN_ERROR);
+			iStat += ThrowTestInt(_T("0^-1"), ecDOMAIN_ERROR);
+			iStat += EqnTestInt(_T("sum(2000000000,-2000000000,7)"), 7, true);
+			iStat += ThrowTestInt(_T("sum(2000000000,2000000000)"), ecDOMAIN_ERROR);
+
 			// A user defined operator name longer than the rest of the expression must not be
 			// compared against memory behind the end of the expression string. The length is
 			// varied so that the string buffer has no spare capacity for some of the iterations.
