@@ -411,6 +411,61 @@ namespace mu
 				iStat += 1;  // this is not supposed to happen 
 			}
 
+			// Merging a variable term must not create a non-finite
+			// multiplicand or offset from finite ones, and must not lose
+			// the sign of a zero result. The optimized and the
+			// unoptimized evaluation have to agree for these, including
+			// the sign of a zero.
+			try
+			{
+				value_type fVar = 0;
+				Parser pOpt, pRef;
+				pOpt.DefineVar(_T("a"), &fVar);
+				pRef.DefineVar(_T("a"), &fVar);
+				pRef.EnableOptimizer(false);
+
+				const char_type* szExpr[] = {
+					_T("(1e308*a+1)*10"),
+					_T("10*(1e308*a+1)"),
+					_T("(1e308*a+1)/1e-308"),
+					_T("a*1e308+a*1e308"),
+					_T("1/(0*a)"),
+					_T("1/(2*a)"),
+					_T("atan2(0*a,-1)"),
+					_T("(2*a)+0"),
+					_T("(3*a)-(2*a)"),
+					_T("(2*a-0)*-1"),
+					_T("(0*a)*-1")
+				};
+				const value_type fVals[] = { -2, -0.0, 0.0, 2 };
+
+				for (std::size_t i = 0; i < sizeof(szExpr) / sizeof(szExpr[0]); ++i)
+				{
+					for (std::size_t j = 0; j < sizeof(fVals) / sizeof(fVals[0]); ++j)
+					{
+						fVar = fVals[j];
+						pOpt.SetExpr(szExpr[i]);
+						pRef.SetExpr(szExpr[i]);
+
+						const value_type fOpt = pOpt.Eval();
+						const value_type fRef = pRef.Eval();
+
+						if (fOpt != fRef || (fOpt == 0 && std::signbit(fOpt) != std::signbit(fRef)))
+						{
+							mu::console() << _T("\n  fail: ") << szExpr[i]
+								<< _T(" for a=") << fVar
+								<< _T(" (optimizer: ") << fOpt
+								<< _T(", no optimizer: ") << fRef << _T(")");
+							iStat += 1;
+						}
+					}
+				}
+			}
+			catch (...)
+			{
+				iStat += 1;  // this is not supposed to happen
+			}
+
 			if (iStat == 0)
 				mu::console() << _T("passed") << endl;
 			else

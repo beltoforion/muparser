@@ -1168,7 +1168,13 @@ namespace mu
 		case cmVARMUL:
 			if (!tok->Val.ptr)
 				throw ParserError(ecINVALID_VAR_PTR);
-			return *tok->Val.ptr * tok->Val.data + tok->Val.data2;
+			// A +0 offset marks "no offset": adding it would turn a
+			// -0 product into +0, so "0*x" would lose its sign for a
+			// negative x and "2*x" for x=-0. A -0 offset is a real
+			// offset and is added as it is.
+			return (tok->Val.data2 == 0 && !std::signbit(tok->Val.data2))
+				? *tok->Val.ptr * tok->Val.data
+				: *tok->Val.ptr * tok->Val.data + tok->Val.data2;
 
 		case cmVARPOW2:
 			if (!tok->Val.ptr)
@@ -1277,9 +1283,12 @@ namespace mu
 				stack[++sidx] = buf * buf * buf * buf;
 				continue;
 
-			case  cmVARMUL:  
+			case  cmVARMUL:
 				MUP_ASSERT(sidx < iStackMaxSize);
-				stack[++sidx] = *(pTok->Val.ptr + nOffset) * pTok->Val.data + pTok->Val.data2;
+				// A +0 offset marks "no offset", see ParseCmdCodeShort.
+				stack[++sidx] = (pTok->Val.data2 == 0 && !std::signbit(pTok->Val.data2))
+					? *(pTok->Val.ptr + nOffset) * pTok->Val.data
+					: *(pTok->Val.ptr + nOffset) * pTok->Val.data + pTok->Val.data2;
 				continue;
 
 				// Next is treatment of numeric functions
