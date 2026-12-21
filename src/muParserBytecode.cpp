@@ -269,12 +269,40 @@ namespace mu
 							(m_vRPN[sz - 2].Val.ptr != nullptr && m_vRPN[sz - 1].Val.ptr == nullptr) ||
 							(m_vRPN[sz - 2].Val.ptr == m_vRPN[sz - 1].Val.ptr));
 
-						m_vRPN[sz - 2].Cmd = cmVARMUL;
-						m_vRPN[sz - 2].Val.ptr = m_vRPN[sz - 2].Val.ptr ? m_vRPN[sz - 2].Val.ptr : m_vRPN[sz - 1].Val.ptr;    // variable
-						m_vRPN[sz - 2].Val.data2 += ((a_Oprt == cmSUB) ? -1 : 1) * m_vRPN[sz - 1].Val.data2;  // offset
-						m_vRPN[sz - 2].Val.data += ((a_Oprt == cmSUB) ? -1 : 1) * m_vRPN[sz - 1].Val.data;   // multiplicand
-						m_vRPN.pop_back();
-						bOptimized = true;
+						const value_type fSign = (a_Oprt == cmSUB) ? -1 : 1;
+						const value_type fData = m_vRPN[sz - 2].Val.data + fSign * m_vRPN[sz - 1].Val.data;
+						const value_type fOffset = m_vRPN[sz - 2].Val.data2 + fSign * m_vRPN[sz - 1].Val.data2;
+
+						// Merging must not create a non-finite multiplicand or offset
+						// from finite ones: "x*1e308+x*1e308" would become inf*x and
+						// give nan for x=0 instead of 0. It must also not lose the
+						// sign of a zero result, which a cmVARMUL with a zero
+						// multiplicand and a zero offset cannot represent, and an
+						// explicit "+0" or "-(-0)" must not be dropped when the
+						// other offset is zero: "(2*x)+0" is +0 for x=-0, not -0.
+						// A subtraction of a variable term with zero offsets on
+						// both sides, like "(3*x)-(2*x)", is +0 for x=-0, while
+						// the merged term would give -0. Leave such cases to the
+						// evaluation.
+						const bool bCreatesNonFinite =
+							(!std::isfinite(fData) && std::isfinite(m_vRPN[sz - 2].Val.data) && std::isfinite(m_vRPN[sz - 1].Val.data)) ||
+							(!std::isfinite(fOffset) && std::isfinite(m_vRPN[sz - 2].Val.data2) && std::isfinite(m_vRPN[sz - 1].Val.data2));
+						const bool bLosesZeroSign =
+							(fData == 0 && fOffset == 0) ||
+							(a_Oprt == cmADD && m_vRPN[sz - 1].Cmd == cmVAL && m_vRPN[sz - 1].Val.data2 == 0 && !std::signbit(m_vRPN[sz - 1].Val.data2) && m_vRPN[sz - 2].Val.data2 == 0) ||
+							(a_Oprt == cmADD && m_vRPN[sz - 2].Cmd == cmVAL && m_vRPN[sz - 2].Val.data2 == 0 && !std::signbit(m_vRPN[sz - 2].Val.data2) && m_vRPN[sz - 1].Val.data2 == 0) ||
+							(a_Oprt == cmSUB && m_vRPN[sz - 1].Cmd == cmVAL && m_vRPN[sz - 1].Val.data2 == 0 && std::signbit(m_vRPN[sz - 1].Val.data2) && m_vRPN[sz - 2].Val.data2 == 0) ||
+							(a_Oprt == cmSUB && m_vRPN[sz - 1].Cmd != cmVAL && m_vRPN[sz - 2].Val.data2 == 0 && m_vRPN[sz - 1].Val.data2 == 0);
+
+						if (!bCreatesNonFinite && !bLosesZeroSign)
+						{
+							m_vRPN[sz - 2].Cmd = cmVARMUL;
+							m_vRPN[sz - 2].Val.ptr = m_vRPN[sz - 2].Val.ptr ? m_vRPN[sz - 2].Val.ptr : m_vRPN[sz - 1].Val.ptr;    // variable
+							m_vRPN[sz - 2].Val.data2 = fOffset;  // offset
+							m_vRPN[sz - 2].Val.data = fData;   // multiplicand
+							m_vRPN.pop_back();
+							bOptimized = true;
+						}
 					}
 					break;
 
@@ -282,9 +310,15 @@ namespace mu
 					if ((m_vRPN[sz - 1].Cmd == cmVAR && m_vRPN[sz - 2].Cmd == cmVAL) ||
 						(m_vRPN[sz - 1].Cmd == cmVAL && m_vRPN[sz - 2].Cmd == cmVAR))
 					{
+						// Take the constant as it is: adding the variable's zero
+						// offset to it would turn a -0 multiplicand into +0.
+						// A +0 offset marks "no offset" for cmVARMUL, see
+						// ParseCmdCodeShort: "0*x" and "2*x" must stay -0 for
+						// a negative x and for x=-0 respectively.
+						const value_type fConst = (m_vRPN[sz - 2].Cmd == cmVAL) ? m_vRPN[sz - 2].Val.data2 : m_vRPN[sz - 1].Val.data2;
 						m_vRPN[sz - 2].Cmd = cmVARMUL;
 						m_vRPN[sz - 2].Val.ptr = m_vRPN[sz - 2].Val.ptr ? m_vRPN[sz - 2].Val.ptr : m_vRPN[sz - 1].Val.ptr;
-						m_vRPN[sz - 2].Val.data = m_vRPN[sz - 2].Val.data2 + m_vRPN[sz - 1].Val.data2;
+						m_vRPN[sz - 2].Val.data = fConst;
 						m_vRPN[sz - 2].Val.data2 = 0;
 						m_vRPN.pop_back();
 						bOptimized = true;
@@ -302,22 +336,32 @@ namespace mu
 						const value_type fFactor = (m_vRPN[sz - 1].Cmd == cmVAL)
 							? m_vRPN[sz - 1].Val.data2
 							: m_vRPN[sz - 2].Val.data2;
+						const SToken& tokVar = (m_vRPN[sz - 1].Cmd == cmVAL) ? m_vRPN[sz - 2] : m_vRPN[sz - 1];
+						const value_type fData = tokVar.Val.data * fFactor;
+						const value_type fOffset = tokVar.Val.data2 * fFactor;
 
-						if (!std::isfinite(fFactor))
+						// Scaling must not create a non-finite multiplicand or
+						// offset from finite ones: "(1e308*x+1)*10" would become
+						// inf*x+10 and give nan for x=0 instead of 10. A zero
+						// factor, a multiplicand underflowing to zero and a
+						// zero multiplicand with a zero offset likewise cannot
+						// be represented without changing the result, and
+						// scaling a -0 offset by a negative factor would turn
+						// it into the +0 "no offset" marker: "(2*x-0)*-1" is
+						// +0 for x=0, not -0. Leave such cases to the
+						// evaluation.
+						if (!std::isfinite(fFactor) || fFactor == 0 ||
+							(!std::isfinite(fData) && std::isfinite(tokVar.Val.data)) ||
+							(!std::isfinite(fOffset) && std::isfinite(tokVar.Val.data2)) ||
+							(fData == 0 && tokVar.Val.data != 0) ||
+							(fData == 0 && fOffset == 0) ||
+							(tokVar.Val.data2 == 0 && std::signbit(tokVar.Val.data2) && fFactor < 0))
 							break;
 
 						m_vRPN[sz - 2].Cmd = cmVARMUL;
-						m_vRPN[sz - 2].Val.ptr = m_vRPN[sz - 2].Val.ptr ? m_vRPN[sz - 2].Val.ptr : m_vRPN[sz - 1].Val.ptr;
-						if (m_vRPN[sz - 1].Cmd == cmVAL)
-						{
-							m_vRPN[sz - 2].Val.data *= m_vRPN[sz - 1].Val.data2;
-							m_vRPN[sz - 2].Val.data2 *= m_vRPN[sz - 1].Val.data2;
-						}
-						else
-						{
-							m_vRPN[sz - 2].Val.data = m_vRPN[sz - 1].Val.data * m_vRPN[sz - 2].Val.data2;
-							m_vRPN[sz - 2].Val.data2 = m_vRPN[sz - 1].Val.data2 * m_vRPN[sz - 2].Val.data2;
-						}
+						m_vRPN[sz - 2].Val.ptr = tokVar.Val.ptr;
+						m_vRPN[sz - 2].Val.data = fData;
+						m_vRPN[sz - 2].Val.data2 = fOffset;
 						m_vRPN.pop_back();
 						bOptimized = true;
 					}
@@ -336,10 +380,30 @@ namespace mu
 					if (m_vRPN[sz - 1].Cmd == cmVAL && m_vRPN[sz - 2].Cmd == cmVARMUL && m_vRPN[sz - 1].Val.data2 != 0)
 					{
 						// Optimization: 4*a/2 -> 2*a
-						m_vRPN[sz - 2].Val.data /= m_vRPN[sz - 1].Val.data2;
-						m_vRPN[sz - 2].Val.data2 /= m_vRPN[sz - 1].Val.data2;
-						m_vRPN.pop_back();
-						bOptimized = true;
+						//
+						// As with the multiplication above, dividing the
+						// multiplicand and the offset separately must not
+						// create a non-finite value from a finite one
+						// ("(1e308*x+1)/1e-308" would give nan for x=0
+						// instead of 1e308), underflow the multiplicand to
+						// zero, or lose the sign of a zero result. An
+						// infinite divisor would turn both into zero.
+						const value_type fDivisor = m_vRPN[sz - 1].Val.data2;
+						const value_type fData = m_vRPN[sz - 2].Val.data / fDivisor;
+						const value_type fOffset = m_vRPN[sz - 2].Val.data2 / fDivisor;
+
+						if (std::isfinite(fDivisor) &&
+							(std::isfinite(fData) || !std::isfinite(m_vRPN[sz - 2].Val.data)) &&
+							(std::isfinite(fOffset) || !std::isfinite(m_vRPN[sz - 2].Val.data2)) &&
+							!(fData == 0 && m_vRPN[sz - 2].Val.data != 0) &&
+							!(fData == 0 && fOffset == 0) &&
+							!(m_vRPN[sz - 2].Val.data2 == 0 && std::signbit(m_vRPN[sz - 2].Val.data2) && fDivisor < 0))
+						{
+							m_vRPN[sz - 2].Val.data = fData;
+							m_vRPN[sz - 2].Val.data2 = fOffset;
+							m_vRPN.pop_back();
+							bOptimized = true;
+						}
 					}
 					break;
 
