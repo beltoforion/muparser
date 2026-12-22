@@ -565,6 +565,8 @@ namespace mu
 			iStat += EqnTest(_T("12 & 0"), 0, true);
 			iStat += EqnTest(_T("12&255"), 12, true);
 			iStat += EqnTest(_T("12&0"), 0, true);
+			iStat += EqnTest(_T("a&&b"), 1, true);   // "a&b" would be 0
+			iStat += EqnTest(_T("a&&-b"), 1, true);
 			// test precedence of logic operators (should be like c++)
 			iStat += EqnTest(_T("0 && 0 || 1"), 1, true);
 			iStat += EqnTest(_T("0 && 1 || 0"), 0, true);
