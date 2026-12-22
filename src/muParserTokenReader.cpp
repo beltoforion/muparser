@@ -26,6 +26,7 @@
 	OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 
+#include <algorithm>
 #include <cstdio>
 #include <cstring>
 #include <map>
@@ -655,10 +656,16 @@ namespace mu
 
 		// Check if the operator is a built in operator, if so ignore it here
 		const char_type** const pOprtDef = m_pParser->GetOprtDef();
+		std::size_t nBuiltInLen = 0;
 		for (int i = 0; m_pParser->HasBuiltInOprt() && pOprtDef[i]; ++i)
 		{
 			if (string_type(pOprtDef[i]) == strTok)
 				return false;
+
+			// strTok may include the operand, i.e. "a&&b", so also compare the start of it
+			const std::size_t len = std::char_traits<char_type>::length(pOprtDef[i]);
+			if (m_strFormula.compare((std::size_t)m_iPos, len, pOprtDef[i]) == 0)
+				nBuiltInLen = std::max(nBuiltInLen, len);
 		}
 
 		// Note:
@@ -671,7 +678,7 @@ namespace mu
 		for (; it != m_pOprtDef->rend(); ++it)
 		{
 			const string_type& sID = it->first;
-			if (m_strFormula.compare((std::size_t)m_iPos, sID.length(), sID) == 0)
+			if (sID.length() >= nBuiltInLen && m_strFormula.compare((std::size_t)m_iPos, sID.length(), sID) == 0)
 			{
 				a_Tok.Set(it->second, strTok);
 
