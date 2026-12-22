@@ -32,6 +32,7 @@
 //--- Standard includes ------------------------------------------------------------------------
 #include <algorithm>
 #include <cmath>
+#include <exception>
 #include <memory>
 #include <vector>
 #include <deque>
@@ -2019,13 +2020,24 @@ namespace mu
 		int ct = 0;
 #endif
 		omp_set_num_threads(nMaxThreads);
+		std::exception_ptr pError;
 
 		const int chunkSize = std::max(nBulkSize/nMaxThreads, 1);
 #pragma omp parallel for schedule(static, chunkSize) private(nThreadID)
 		for (i = 0; i < nBulkSize; ++i)
 		{
 			nThreadID = omp_get_thread_num();
-			results[i] = ParseCmdCodeBulk(i, nThreadID);
+
+			// An exception that leaves the parallel region terminates the program
+			try
+			{
+				results[i] = ParseCmdCodeBulk(i, nThreadID);
+			}
+			catch (...)
+			{
+#pragma omp critical
+				pError = std::current_exception();
+			}
 
 #ifdef DEBUG_OMP_STUFF
 #pragma omp critical
@@ -2049,6 +2061,9 @@ namespace mu
 
 		fclose(pFile);
 #endif
+
+		if (pError)
+			std::rethrow_exception(pError);
 
 #else
 		for (i = 0; i < nBulkSize; ++i)
