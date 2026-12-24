@@ -665,6 +665,12 @@ namespace mu
 			iStat += ThrowTestInt(_T("10-0x-2"), ecUNASSIGNABLE_TOKEN);
 			iStat += ThrowTestInt(_T("0x ff"), ecUNASSIGNABLE_TOKEN);
 
+			// Hex literals must stay inside the signed integer range, like
+			// decimal literals: 0x7fffffff is the largest accepted value.
+			iStat += EqnTestInt(_T("0x7fffffff"), 2147483647, true);
+			iStat += ThrowTestInt(_T("0x80000000"), ecUNASSIGNABLE_TOKEN);
+			iStat += ThrowTestInt(_T("0xffffffff"), ecUNASSIGNABLE_TOKEN);
+
 			// incorrect: '^' is yor here, not power
 			//    iStat += EqnTestInt("-(1+2)^2", -9, true);
 			//    iStat += EqnTestInt("-1^3", -1, true);          
