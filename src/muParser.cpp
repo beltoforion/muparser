@@ -85,15 +85,33 @@ namespace mu
 #else
 		value_type fVal(0);
 
-		stringstream_type stream(a_szExpr);
+		// The callback sees the entire remaining expression. Read only the characters
+		// the locale-aware extractor requests instead of copying the suffix for every token.
+		struct NumberBuffer : std::basic_streambuf<char_type>
+		{
+			const char_type* current;
+
+			explicit NumberBuffer(const char_type* start) : current(start) {}
+
+			int_type underflow() override
+			{
+				return *current ? traits_type::to_int_type(*current) : traits_type::eof();
+			}
+
+			int_type uflow() override
+			{
+				return *current ? traits_type::to_int_type(*current++) : traits_type::eof();
+			}
+		};
+
+		NumberBuffer buffer(a_szExpr);
+		std::basic_istream<char_type> stream(&buffer);
 		stream.imbue(Parser::GetLocale());
 		stream >> fVal;
-		stringstream_type::pos_type iEnd = stream.tellg(); // Position after reading
-
-		if (iEnd == (stringstream_type::pos_type) - 1)
+		if (!stream.good())
 			return 0;
 
-		*a_iPos += (int)iEnd;
+		*a_iPos += static_cast<int>(buffer.current - a_szExpr);
 		*a_fVal = fVal;
 		return 1;
 #endif		

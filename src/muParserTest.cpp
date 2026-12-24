@@ -872,6 +872,7 @@ namespace mu
 			iStat += EqnTest(_T("2e3"), 2000, true);
 			iStat += EqnTest(_T("2e+3"), 2000, true);
 			iStat += EqnTest(_T("2e-3"), 0.002, true);
+			iStat += EqnTest(_T("1.25e+2-2.5e-1+3.75"), 128.5, true);
 
 			iStat += EqnTest(_T("(1+ 2*a)"), 3, true);   // Spaces within formula
 			iStat += EqnTest(_T("sqrt((4))"), 2, true);  // Multiple brackets
