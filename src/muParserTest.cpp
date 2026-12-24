@@ -1183,6 +1183,7 @@ namespace mu
 			iStat += EqnTest(_T("-(-1)*2"), 2, true);
 			iStat += EqnTest(_T("-(-2)*sqrt(4)"), 4, true);
 			iStat += EqnTest(_T("-_pi"), -MathImpl<double>::CONST_PI, true);
+			iStat += EqnTest(_T("(_pi-3.141592653589793)*1e12"), 0, true); // _pi has full double precision
 			iStat += EqnTest(_T("-a"), -1, true);
 			iStat += EqnTest(_T("-(a)"), -1, true);
 			iStat += EqnTest(_T("-(-a)"), 1, true);
