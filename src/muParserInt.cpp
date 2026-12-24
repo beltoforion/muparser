@@ -251,7 +251,10 @@ namespace mu
 		stringstream_type ss(buf.substr(0, pos));
 		ss >> std::hex >> iVal;
 
-		if (ss.fail())
+		// ParserInt values are signed ints (see Round): a hex literal above
+		// INT_MAX is out of range, just like the decimal and binary forms.
+		// Accepting it would produce a value every operator then rejects.
+		if (ss.fail() || iVal > static_cast<unsigned>(INT_MAX))
 			return 0;
 
 		*a_iPos += (int)(2 + pos);
