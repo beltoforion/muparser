@@ -591,6 +591,14 @@ namespace mu
 		m_vRPN.clear();
 		m_iStackPos = 0;
 		m_iMaxStackSize = 0;
+
+		// The stored environment belongs to the bytecode that was just
+		// deleted. Keeping it would let a later program be handed out
+		// together with the expression, string buffer and result count
+		// of an earlier one.
+		m_stringBuffer.clear();
+		m_expr.clear();
+		m_iNumResults = 0;
 	}
 
 

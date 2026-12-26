@@ -316,6 +316,78 @@ namespace mu
 				iStat += 1;  // this is not supposed to happen
 			}
 
+
+			// GetUsedVar() creates bytecode that may reference the token
+			// reader's dummy value for an undefined variable. That program
+			// must not be handed out by GetByteCode(), evaluating it in
+			// another parser would read or write through the dummy pointer.
+			try
+			{
+				Parser p1;
+				p1.DefineVar(_T("a"), &afVal[0]);
+				p1.SetExpr(_T("a"));
+				p1.Eval();
+
+				p1.SetExpr(_T("x=42"));
+				if (p1.GetUsedVar().size() != 1)
+					iStat += 1;
+
+				if (p1.GetByteCode().GetSize() != 0)
+					iStat += 1;
+
+				try
+				{
+					Parser p2;
+					p2.SetByteCode(p1.GetByteCode());
+					iStat += 1;  // not supposed to reach this
+				}
+				catch (ParserError&)
+				{
+					// failure is expected...
+				}
+
+				// The expression itself still reports the undefined variable.
+				try
+				{
+					p1.Eval();
+					iStat += 1;  // not supposed to reach this
+				}
+				catch (ParserError&)
+				{
+					// failure is expected...
+				}
+			}
+			catch (...)
+			{
+				iStat += 1;  // this is not supposed to happen
+			}
+
+			// Bytecode handed out after a bulk evaluation must carry the
+			// environment of that expression, not of an earlier one.
+			try
+			{
+				Parser p1;
+				p1.DefineVar(_T("a"), &afVal[0]);
+				p1.SetExpr(_T("a"));
+				p1.Eval();
+
+				p1.SetExpr(_T("a, a+1"));
+				value_type afBulk[2] = { 0, 0 };
+				p1.Eval(afBulk, 2);
+
+				Parser p2;
+				p2.SetByteCode(p1.GetByteCode());
+
+				int nNum = 0;
+				value_type* v = p2.Eval(nNum);
+				if (nNum != 2 || v[0] != 1 || v[1] != 2)
+					iStat += 1;
+			}
+			catch (...)
+			{
+				iStat += 1;  // this is not supposed to happen
+			}
+
 			if (iStat == 0)
 				mu::console() << _T("passed") << endl;
 			else

@@ -774,6 +774,15 @@ namespace mu
 			throw;
 		}
 
+		// The bytecode created above must not be handed out by
+		// GetByteCode(): for an undefined variable it holds a pointer to
+		// the token reader's dummy value, so evaluating it in another
+		// parser would read, or for an assignment write, through that
+		// pointer even after this parser is gone. Drop it, the used
+		// variables have been collected by now. Evaluating the
+		// expression recreates the bytecode.
+		m_vRPN.clear();
+
 		return m_pTokenReader->GetUsedVar();
 	}
 
@@ -2002,6 +2011,11 @@ namespace mu
 	void ParserBase::Eval(value_type* results, int nBulkSize)
 	{
 		CreateRPN();
+
+		// Keep the stored environment in step with the bytecode, like
+		// ParseString() does, so GetByteCode() does not hand out this
+		// program together with an earlier expression's environment.
+		m_vRPN.StoreEnvironment(m_pTokenReader->GetExpr(), m_vStringBuf, m_nFinalResultIdx);
 
 		int i = 0;
 
