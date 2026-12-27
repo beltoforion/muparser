@@ -471,6 +471,7 @@ namespace mu
 			iStat += EqnTest(_T("strlen(\"1\")+strlen(\"11\")"), 3, true);
 			iStat += EqnTest(_T("strlen(\"\\\"\\\"a\\\"\")+strlen(\"b\")"), 5, true);
 			iStat += EqnTest(_T("strlen(\"a\\b\")"), 3, true);
+			iStat += EqnTest(_T("strlen(\"a\tb\")"), 3, true);
 			iStat += EqnTest(_T("strlen(\"1\")+strlen(\"22\")++strlen(\"333\")"), 6, true);
 
 			// string constants
@@ -1570,6 +1571,17 @@ namespace mu
 			iStat += ThrowTest(_T("strfun3(\"1\", \"100\",3)"), ecVAL_EXPECTED);
 			iStat += ThrowTest(_T("strfun3(\"1\", 3, \"100\")"), ecVAL_EXPECTED);
 			iStat += ThrowTest(_T("strfun3(\"1\", \"100\", \"100\", \"100\")"), ecTOO_MANY_PARAMS);
+
+			// non printable characters; the whitespace among them separates tokens like a
+			// space does, every other control character is rejected, inside a string
+			// literal as well
+			iStat += ThrowTest(_T("1+\x01") _T("2"), ecINVALID_CHARACTERS_FOUND);
+			iStat += ThrowTest(_T("1+\x08") _T("2"), ecINVALID_CHARACTERS_FOUND);
+			iStat += ThrowTest(_T("1+\x0e") _T("2"), ecINVALID_CHARACTERS_FOUND);
+			iStat += ThrowTest(_T("1+\x1f") _T("2"), ecINVALID_CHARACTERS_FOUND);
+			iStat += ThrowTest(_T("1+\t\n\v\f\r") _T("2"), 999, false);
+			iStat += ThrowTest(_T("strlen(\"a\x01") _T("b\")"), ecINVALID_CHARACTERS_FOUND);
+			iStat += ThrowTest(_T("strlen(\"a\x1f") _T("b\")"), ecINVALID_CHARACTERS_FOUND);
 
 			// assignment operator
 			iStat += ThrowTest(_T("3=4"), ecUNEXPECTED_OPERATOR);
