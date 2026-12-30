@@ -695,6 +695,16 @@ namespace mu
 			iStat += EqnTestInt(_T("sum(2000000000,-2000000000,7)"), 7, true);
 			iStat += ThrowTestInt(_T("sum(2000000000,2000000000)"), ecDOMAIN_ERROR);
 
+			// The same range rule applies to <<: it must not wrap into the
+			// sign bit or drop bits that leave the integer range.
+			iStat += EqnTestInt(_T("1 << 30"), 1073741824, true);
+			iStat += EqnTestInt(_T("(-1073741824) << 1"), -2147483647 - 1, true);
+			iStat += EqnTestInt(_T("0 << 31"), 0, true);
+			iStat += ThrowTestInt(_T("1 << 31"), ecDOMAIN_ERROR);
+			iStat += ThrowTestInt(_T("2 << 30"), ecDOMAIN_ERROR);
+			iStat += ThrowTestInt(_T("65536 << 16"), ecDOMAIN_ERROR);
+			iStat += ThrowTestInt(_T("2147483647 << 1"), ecDOMAIN_ERROR);
+
 			// A user defined operator name longer than the rest of the expression must not be
 			// compared against memory behind the end of the expression string. The length is
 			// varied so that the string buffer has no spare capacity for some of the iterations.
