@@ -1198,6 +1198,11 @@ namespace mu
 		case cmFUNC:
 			return tok->Fun.cb.call_fun<0>();
 
+		// bulk mode function without any argument; this is the scalar path so the
+		// bulk index and the thread id are both zero
+		case cmFUNC_BULK:
+			return tok->Fun.cb.call_bulkfun<0>(0, 0);
+
 		// String function without a numerical argument
 		case cmFUNC_STR:
 			if (m_vStringBuf.empty())

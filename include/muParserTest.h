@@ -58,6 +58,9 @@ namespace mu
 
 			static value_type f0() { return 42; };
 
+			// Bulk mode callback without numeric arguments
+			static value_type BulkIdx(int nBulkIdx, int) { return (value_type)nBulkIdx; };
+
 			// Multiarg callbacks
 			static value_type f1of1(value_type v) { return v; };
 
