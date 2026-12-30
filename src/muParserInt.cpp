@@ -107,7 +107,15 @@ namespace mu
 		if (shift < 0 || shift >= (int)(sizeof(int) * 8))
 			throw ParserError(ecDOMAIN_ERROR);
 
-		return (int)((unsigned)Round(v1) << shift);
+		// Shifting in unsigned int silently wraps results that leave the
+		// integer range (1 << 31 became INT_MIN, 65536 << 16 became 0).
+		// Every other operator of this parser reports such results as a
+		// domain error, so widen before shifting and check the range.
+		const long long r = static_cast<long long>(Round(v1)) << shift;
+		if (r > INT_MAX || r < INT_MIN)
+			throw ParserError(ecDOMAIN_ERROR);
+
+		return static_cast<value_type>(r);
 	}
 
 	value_type ParserInt::BitAnd(value_type v1, value_type v2) { return Round(v1) & Round(v2); }
