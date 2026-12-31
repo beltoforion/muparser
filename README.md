@@ -35,7 +35,7 @@ Contributing
 
 Thank you to [everyone who has contributed](https://github.com/beltoforion/muparser/graphs/contributors) to muparser over the years! I really appreciate every bug report, every fix and every idea. Without you, muparser would not be what it is today.
 
-By now, most of the pull requests I receive come from automated systems:
+By now, most of the pull requests I receive come from automated systems and they have spiked sharply since the end of 2026:
 
 ![New muparser pull requests per year: 1 to 13 per year until 2025 (none in 2016), 41 in 2026](docs/pull_requests.svg)
 
