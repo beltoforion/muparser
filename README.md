@@ -22,9 +22,9 @@ Over the years, muparser has accumulated a lot of ballast:
 - The large number of different callback types is hard to maintain.
 - The acceleration with OpenMP and the bulk mode is probably hardly used.
 
-That is why I created [muparserx](https://github.com/beltoforion/muparserx) and am now modernizing it. This is where active development takes place. The goal is a faster engine with more functionality, more data types such as matrices and strings, and a simpler internal structure that is still based on the core engine of muparser. It also builds on what I learned from side projects like [muparsersse](https://github.com/beltoforion/muparsersse) and [muparser_experimental](https://github.com/beltoforion/muparser_experimental).
+That is why I created [muparserx](https://github.com/beltoforion/muparserx) and am now modernizing it. This is where active development takes place. The goal is a faster engine with more functionality, more native data types such as matrices and strings, and a simpler internal structure which is still based on the core engine of muparser. It also builds on what I learned from side projects like [muparsersse](https://github.com/beltoforion/muparsersse) and [muparser_experimental](https://github.com/beltoforion/muparser_experimental).
 
-The upcoming version 5 of muparserx will have an optional just in time compiler for maximum performance. It will also understands a MATLAB-like syntax, i.e. `[1 2;3 4] * [5;6]`, and is about [twice as fast as muparser](https://github.com/beltoforion/muparserx/blob/muparserx5/Readme.md#speed) for formulas with real numbers:
+The upcoming version 5 of muparserx will have an optional just in time compiler for maximum performance. It will also understand a MATLAB-like syntax, i.e. `[1 2;3 4] * [5;6]`, and is about [twice as fast as muparser](https://github.com/beltoforion/muparserx/blob/muparserx5/Readme.md#speed) for expressions with real numbers:
 
 ![Evaluations per second for 150 formulas: muparserx 5 is faster than muparser 2.4.0, muparserx 4 is slower](docs/muparserx_benchmark.png)
 
