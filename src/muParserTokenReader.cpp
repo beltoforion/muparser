@@ -52,6 +52,21 @@ namespace mu
 	// Forward declaration
 	class ParserBase;
 
+	namespace
+	{
+		/** \brief Check for a non printable character that is no whitespace.
+
+			Control characters are no part of an expression. Only the whitespace among them
+			(tab, line feed, vertical tab, form feed and carriage return) is skipped like a
+			space, every other one is rejected.
+			(see https://en.cppreference.com/w/cpp/string/byte/isprint)
+		*/
+		inline bool IsInvalidChar(char_type ch)
+		{
+			return (ch > 0 && ch < 9) || (ch >= 14 && ch <= 31);
+		}
+	}
+
 	/** \brief Copy constructor.
 
 		\sa Assign
@@ -271,9 +286,8 @@ namespace mu
 		// Ignore all non printable characters when reading the expression
 		while (szExpr[m_iPos] > 0 && szExpr[m_iPos] <= 0x20)
 		{
-			// 14-31 are control characters. I don't want to have to deal with such strings at all!
-			// (see https://en.cppreference.com/w/cpp/string/byte/isprint)
-			if (szExpr[m_iPos] >= 14 && szExpr[m_iPos] <= 31)
+			// I don't want to have to deal with such strings at all!
+			if (IsInvalidChar(szExpr[m_iPos]))
 				Error(ecINVALID_CHARACTERS_FOUND, m_iPos);
 
 			++m_iPos;
@@ -945,6 +959,9 @@ namespace mu
 		{
 			if (m_strFormula[pos] == '\0')
 				Error(ecUNTERMINATED_STRING, m_iPos, _T("\""));
+
+			if (IsInvalidChar(m_strFormula[pos]))
+				Error(ecINVALID_CHARACTERS_FOUND, (int)pos);
 
 			// Only a backslash immediately before a quote is an escape.
 			if (m_strFormula[pos] == '\\' && m_strFormula[pos + 1] == '"')
