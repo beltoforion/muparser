@@ -663,6 +663,35 @@ namespace mu
 				iStat += (e.GetCode() != ecDIV_BY_ZERO) ? 1 : 0;
 			}
 
+			// A bulk callback that takes no numeric argument is a complete function call,
+			// but the token reader only allowed an empty argument list behind a cmFUNC token.
+			try
+			{
+				value_type vResults[] = { 0, 0, 0, 0 };
+
+				Parser p;
+				p.DefineFun(_T("bulkidx"), BulkIdx);
+				p.SetExpr(_T("bulkidx()"));
+
+				if (p.Eval() != 0)
+					iStat += 1;
+
+				p.Eval(vResults, 4);
+				for (int i = 0; i < 4; ++i)
+				{
+					if (vResults[i] != (value_type)i)
+					{
+						iStat += 1;
+						break;
+					}
+				}
+			}
+			catch (Parser::exception_type& e)
+			{
+				mu::console() << _T("\n  fail: ") << e.GetExpr() << _T(" : ") << e.GetMsg();
+				iStat += 1;
+			}
+
 			if (iStat == 0)
 				mu::console() << _T("passed") << endl;
 			else
