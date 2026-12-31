@@ -1,6 +1,11 @@
 get_filename_component(muparser_CMAKE_DIR "${CMAKE_CURRENT_LIST_FILE}" PATH)
 include(CMakeFindDependencyMacro)
 
+# A static library does not contain OpenMP, the client has to link it
+if(@ENABLE_OPENMP@ AND NOT @BUILD_SHARED_LIBS@)
+    find_dependency(OpenMP COMPONENTS CXX)
+endif()
+
 if(NOT TARGET muparser::muparser)
     include("${muparser_CMAKE_DIR}/muparser-targets.cmake")
 endif()

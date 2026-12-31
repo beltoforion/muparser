@@ -124,7 +124,7 @@ write_basic_package_version_file(
 )
 configure_file(muparserConfig.cmake.in
     "${CMAKE_CURRENT_BINARY_DIR}/muparserConfig.cmake"
-    COPYONLY
+    @ONLY
 )
 install(EXPORT muparser-export
     FILE muparser-targets.cmake
