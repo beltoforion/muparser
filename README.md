@@ -10,7 +10,7 @@ muparser - fast math parser library
 State of the project
 ===========================
 
-**Version 2.4 will be released soon.** It fixes many bugs and improves security and stability. The latest release candidate is [v2.4.0-rc4](https://github.com/beltoforion/muparser/releases/tag/v2.4.0-rc4). Please try it and [report any problems](https://github.com/beltoforion/muparser/issues).
+**Version 2.4 will be released soon.** It fixes many bugs and improves security and stability. The latest release candidate is [v2.4.0-rc4](https://github.com/beltoforion/muparser/releases/tag/v2.4.0-rc4). Please try it and [report any problems](https://github.com/beltoforion/muparser/issues). 
 
 The version jump to 2.4 was necessary because of a minor change in the binary interface: one of the bug fixes added a member variable to the bytecode class, which makes the parser object slightly larger. This only matters if you replace the shared library of a C++ program without recompiling the program. It is unlikely that this is a problem for many users, but recompiling is the safe choice. You should not need to change your source code.
 
@@ -28,7 +28,7 @@ The upcoming version 5 of muparserx will have an optional just in time compiler 
 
 ![Evaluations per second for 150 formulas: muparserx 5 is faster than muparser 2.4.0, muparserx 4 is slower](docs/muparserx_benchmark.png)
 
-Please take a look at [muparserx](https://github.com/beltoforion/muparserx), it may be the better solution for your project!
+Please take a look at [muparserx](https://github.com/beltoforion/muparserx), it may be the better solution for your project! There is however no need for you to migrate since muparser is not going away anytime soon. I will maintain it for years to come as i always have.
 
 Contributing
 ===========================
