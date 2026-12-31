@@ -775,6 +775,11 @@ namespace mu
 			throw;
 		}
 
+		// Undefined variables point to a dummy value in the token reader, GetByteCode() must not hand that out.
+		for (const auto& var : m_pTokenReader->GetUsedVar())
+			if (var.second == nullptr)
+				m_vRPN.clear();
+
 		return m_pTokenReader->GetUsedVar();
 	}
 
@@ -1650,6 +1655,7 @@ namespace mu
 		}
 
 		m_vStackBuffer.resize(m_vRPN.GetMaxStackSize() * s_MaxNumOpenMPThreads);
+		m_vRPN.StoreEnvironment(m_pTokenReader->GetExpr(), m_vStringBuf, m_nFinalResultIdx);
 
 		bytecodeGuard.m_bComplete = true;
 	}
@@ -1671,14 +1677,12 @@ namespace mu
 
 			if (m_vRPN.GetSize() == 2)
 			{
-				m_vRPN.StoreEnvironment(m_pTokenReader->GetExpr(), m_vStringBuf, m_nFinalResultIdx);
 				m_pParseFormula = &ParserBase::ParseCmdCodeShort;
 				m_vStackBuffer[1] = (this->*m_pParseFormula)();
 				return m_vStackBuffer[1];
 			}
 			else
 			{
-				m_vRPN.StoreEnvironment(m_pTokenReader->GetExpr(), m_vStringBuf, m_nFinalResultIdx);
 				m_pParseFormula = &ParserBase::ParseCmdCode;
 				return (this->*m_pParseFormula)();
 			}
