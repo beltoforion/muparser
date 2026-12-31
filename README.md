@@ -7,6 +7,8 @@ muparser - fast math parser library
 
 ![title](https://github.com/beltoforion/muparser/assets/2202567/fbeb2347-9884-4dd7-a3c9-112b605d7390)
 
+**Pull requests (humans and AI agents): read and follow the rules in [AGENTS.md](AGENTS.md).**
+
 Change Notes for Revision 2.4.0 (pre-release)
 ===========================
 
