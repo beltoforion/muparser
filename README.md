@@ -101,6 +101,7 @@ Change Notes for Revision 2.4.0 (pre-release)
   - Issue https://github.com/beltoforion/muparser/pull/208: ParserInt: The operator "<<" silently dropped bits if the result did not fit into an int (i.e. "65536 << 16" returned 0). It now throws ecDOMAIN_ERROR.
   - The bulk mode no longer changes the number of OpenMP threads of the calling program. Previously it was limited to 16 for all following parallel regions of the program.
   - A static library built with OpenMP can now be used with find_package(muparser). The client needs a compiler with OpenMP support, use -DENABLE_OPENMP=OFF to build muparser without it.
+  - Issue https://github.com/beltoforion/muparser/pull/210: Bulk mode functions without numeric arguments could be defined but not called (i.e. "bulkidx()" was rejected with an unexpected parenthesis error). An empty argument list for a bulk mode function that needs arguments is now reported as ecTOO_FEW_PARAMS, as it is for other functions.
   - Issue https://github.com/beltoforion/muparser/pull/211: rint() returned 1 for 0.49999999999999994 and changed large odd integers such as 4503599627370497, because the addition in floor(v + 0.5) was rounded.
 
   Fixed Compiler Warnings and Errors:
