@@ -43,6 +43,9 @@ Rev 2.4.0: 10.11.2026
      String literals are scanned in a single pass. Parsing a literal with many
      escaped quotes took quadratic time, because the remaining expression was
      copied once per literal and shifted once per escaped quote.
+   * Fix for #205 (https://github.com/beltoforion/muparser/pull/205):
+     Numbers are read directly from the expression. Previously the remaining
+     expression was copied once per number.
 
   Fixes:
    * Fix for #167 (https://github.com/beltoforion/muparser/pull/167):
@@ -150,6 +153,41 @@ Rev 2.4.0: 10.11.2026
      the integer range, i.e. "2^31" or "sum(2000000000,2000000000)", and "^"
      returned fractions for negative exponents ("2^-1" gave 0.5). Both now throw
      ecDOMAIN_ERROR if the result is not an integer that fits into an int.
+   * Fix for #200 (https://github.com/beltoforion/muparser/pull/200):
+     The optimizer returned nan if merging a variable term overflowed, i.e.
+     "(1e308*a+1)*10" for a=0. Such terms are now evaluated at run time. A product
+     of a constant and a variable keeps the sign of zero, i.e. "1/(0*a)" is -inf
+     for a negative a.
+   * Fix for #201 (https://github.com/beltoforion/muparser/pull/201):
+     An expression like "a&&b" was rejected with an unexpected token error if a
+     binary operator "&" was defined. A built in operator now takes precedence over
+     a shorter user defined operator.
+   * Fix for #202 (https://github.com/beltoforion/muparser/pull/202):
+     An error during a bulk mode evaluation terminated the program in builds using
+     OpenMP, i.e. a division by zero in ParserInt. The error is now reported to
+     the caller.
+   * Fix for #203 (https://github.com/beltoforion/muparser/pull/203):
+     ParserInt accepted hex literals above 0x7fffffff, although the value does not
+     fit into an int. They are now rejected with an unexpected token error like
+     decimal literals.
+   * Fix for #204 (https://github.com/beltoforion/muparser/pull/204):
+     The constant _pi had only 12 decimal places when compiled with GCC or Clang.
+   * Fix for #206 (https://github.com/beltoforion/muparser/pull/206):
+     GetByteCode called after GetUsedVar returned bytecode referencing a dummy
+     value of the parser if the expression has undefined variables. Evaluating it
+     in another parser was a use-after-free. The bytecode is now empty in this case.
+     Bytecode returned after a bulk mode evaluation had the environment of the
+     previously evaluated expression.
+   * Fix for #207 (https://github.com/beltoforion/muparser/pull/207):
+     The control characters 1 to 8 were ignored in expressions and control
+     characters in string literals were accepted. Both are now rejected with
+     ecINVALID_CHARACTERS_FOUND. Tabs and line breaks are still allowed.
+   * Fix for #208 (https://github.com/beltoforion/muparser/pull/208):
+     ParserInt: The operator "<<" silently dropped bits if the result did not fit
+     into an int, i.e. "65536 << 16" returned 0. It now throws ecDOMAIN_ERROR.
+   * Fix for #209 (https://github.com/beltoforion/muparser/pull/209):
+     SetDecSep, SetThousandsSep and ResetLocale created a locale that could refer to
+     freed memory in wide character builds using libc++.
 
 
 Rev 2.3.5: 13.12.2024
