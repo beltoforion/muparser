@@ -1462,6 +1462,12 @@ namespace mu
 
 			value_type b = 2;
 
+			// rint must not round up because of the rounding error of v+0.5
+			iStat += EqnTest(_T("rint(2.5)"), 3, true);
+			iStat += EqnTest(_T("rint(-2.5)"), -2, true);
+			iStat += EqnTest(_T("rint(0.49999999999999994)"), 0, true);
+			iStat += EqnTest(_T("rint(4503599627370497)-4503599627370496"), 1, true);
+
 			iStat += EqnTest(_T("f0()"), 42, true);
 			iStat += EqnTest(_T("b^2"), 4, true);
 			iStat += EqnTest(_T("b^1"), 2, true);

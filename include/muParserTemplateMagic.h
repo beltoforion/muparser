@@ -136,7 +136,12 @@ namespace mu
 		static T Exp(T v) { return exp(v); }
 		static T Abs(T v) { return (v >= 0) ? v : -v; }
 		static T Sqrt(T v) { return sqrt(v); }
-		static T Rint(T v) { return floor(v + (T)0.5); }
+		static T Rint(T v)
+		{
+			// Not floor(v + 0.5): the addition itself rounds, e.g. for 0.49999999999999994
+			T r = floor(v);
+			return (v - r >= (T)0.5) ? r + 1 : r;
+		}
 		static T Sign(T v) { return (T)((v < 0) ? -1 : (v > 0) ? 1 : 0); }
 		static T Pow(T v1, T v2) { return std::pow(v1, v2); }
 		static T Rnd()
