@@ -222,6 +222,8 @@ namespace mu
 			}
 			else
 			{
+				const SToken lhs = m_vRPN[sz - 2], rhs = m_vRPN[sz - 1];
+
 				switch (a_Oprt)
 				{
 				case  cmPOW:
@@ -285,7 +287,7 @@ namespace mu
 						m_vRPN[sz - 2].Cmd = cmVARMUL;
 						m_vRPN[sz - 2].Val.ptr = m_vRPN[sz - 2].Val.ptr ? m_vRPN[sz - 2].Val.ptr : m_vRPN[sz - 1].Val.ptr;
 						m_vRPN[sz - 2].Val.data = m_vRPN[sz - 2].Val.data2 + m_vRPN[sz - 1].Val.data2;
-						m_vRPN[sz - 2].Val.data2 = 0;
+						m_vRPN[sz - 2].Val.data2 = (value_type)-0.0;   // unlike +0 this keeps the sign of a zero product
 						m_vRPN.pop_back();
 						bOptimized = true;
 					}
@@ -294,18 +296,6 @@ namespace mu
 						(m_vRPN[sz - 1].Cmd == cmVARMUL && m_vRPN[sz - 2].Cmd == cmVAL))
 					{
 						// Optimization: 2*(3*b+1) or (3*b+1)*2 -> 6*b+2
-						//
-						// The multiplicand and the offset are scaled separately. A zero
-						// multiplicand or offset times an infinite factor gives nan, while
-						// multiplying during the evaluation gives +/-inf. Leave a factor
-						// that is not finite to the evaluation.
-						const value_type fFactor = (m_vRPN[sz - 1].Cmd == cmVAL)
-							? m_vRPN[sz - 1].Val.data2
-							: m_vRPN[sz - 2].Val.data2;
-
-						if (!std::isfinite(fFactor))
-							break;
-
 						m_vRPN[sz - 2].Cmd = cmVARMUL;
 						m_vRPN[sz - 2].Val.ptr = m_vRPN[sz - 2].Val.ptr ? m_vRPN[sz - 2].Val.ptr : m_vRPN[sz - 1].Val.ptr;
 						if (m_vRPN[sz - 1].Cmd == cmVAL)
@@ -347,6 +337,16 @@ namespace mu
 				default:
 					break;
 				} // switch a_Oprt
+
+				// Leave terms with a non-finite multiplicand or offset to the evaluation:
+				// "(1e308*a+1)*10" would become "inf*a+10", which is nan for a=0.
+				const SToken& res = m_vRPN.back();
+				if (bOptimized && res.Cmd == cmVARMUL && !(std::isfinite(res.Val.data) && std::isfinite(res.Val.data2)))
+				{
+					m_vRPN[sz - 2] = lhs;
+					m_vRPN.push_back(rhs);
+					bOptimized = false;
+				}
 			}
 		}
 
