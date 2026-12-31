@@ -48,8 +48,6 @@ Rev 2.4.0: 10.11.2026
      expression was copied once per number.
 
   Fixes:
-   * rint() returned 1 for 0.49999999999999994 and changed large odd integers
-     such as 4503599627370497, because v + 0.5 was rounded before floor().
    * Fix for #167 (https://github.com/beltoforion/muparser/pull/167):
      Added additional range checks for accessing internal value stack.
    * Fix for #168 (https://github.com/beltoforion/muparser/pull/169):
@@ -196,6 +194,9 @@ Rev 2.4.0: 10.11.2026
    * A static library built with OpenMP can now be used with find_package(muparser).
      The client needs a compiler with OpenMP support, use -DENABLE_OPENMP=OFF to
      build muparser without it.
+   * Fix for #211 (https://github.com/beltoforion/muparser/pull/211):
+     rint() returned 1 for 0.49999999999999994 and changed large odd integers such
+     as 4503599627370497, because the addition in floor(v + 0.5) was rounded.
 
 
 Rev 2.3.5: 13.12.2024
