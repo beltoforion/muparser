@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-label="New muparser pull requests per year, 2015 to 2026" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
 <rect width="720" height="340" rx="6" fill="#ffffff"/>
 <text x="16" y="28" font-size="16" font-weight="600" fill="#191919">New muparser pull requests per year</text>
-<text x="16" y="48" font-size="12" fill="#666666">86 pull requests on GitHub, as of December 31, 2026</text>
+<text x="16" y="48" font-size="12" fill="#666666">87 pull requests on GitHub, as of December 31, 2026</text>
 <line x1="44" x2="704" y1="306.0" y2="306.0" stroke="#c2c2c2"/>
 <text x="36" y="310.0" font-size="12" fill="#666666" text-anchor="end">0</text>
 <line x1="44" x2="704" y1="260.4" y2="260.4" stroke="#e7e7e7"/>
@@ -36,7 +36,7 @@
 <text x="566.5" y="328" font-size="12" fill="#666666" text-anchor="middle">2024</text>
 <path d="M609.5 306.0V305.4Q609.5 301.4 613.5 301.4H629.5Q633.5 301.4 633.5 305.4V306.0Z" fill="#257de0"/>
 <text x="621.5" y="328" font-size="12" fill="#666666" text-anchor="middle">2025</text>
-<path d="M664.5 306.0V123.0Q664.5 119.0 668.5 119.0H684.5Q688.5 119.0 688.5 123.0V306.0Z" fill="#257de0"/>
-<text x="676.5" y="112.0" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">41</text>
+<path d="M664.5 306.0V118.5Q664.5 114.5 668.5 114.5H684.5Q688.5 114.5 688.5 118.5V306.0Z" fill="#257de0"/>
+<text x="676.5" y="107.5" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">42</text>
 <text x="676.5" y="328" font-size="12" fill="#666666" text-anchor="middle">2026</text>
 </svg>

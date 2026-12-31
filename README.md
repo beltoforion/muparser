@@ -37,7 +37,9 @@ Thank you to [everyone who has contributed](https://github.com/beltoforion/mupar
 
 By now, most of the pull requests I receive come from automated systems and they have spiked sharply since the end of 2026:
 
-![New muparser pull requests per year: 1 to 13 per year until 2025 (none in 2016), 41 in 2026](docs/pull_requests.svg)
+![New muparser pull requests per year: 1 to 13 per year until 2025 (none in 2016), 42 in 2026](docs/pull_requests.svg)
+
+![New muparser pull requests in 2026, per month: 10 in November and 23 in December, 0 to 3 in every other month](docs/pull_requests_2026.svg)
 
 I don't mind that, as long as they are solid. But I still have to look at all of them, so please help me by following the short [pull request rules](AGENTS.md): one problem per pull request, as little text as possible, and a test case for every bug fix. This applies to humans and AI agents alike. Thank you!
 
