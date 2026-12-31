@@ -521,6 +521,22 @@ namespace mu
 			EQN_TEST_BULK("c*(a+b)", 9, 12, 15, 18, true)
 #undef EQN_TEST_BULK
 
+			// An error at one index must reach the caller, also with OpenMP
+			ParserTester::c_iCount++;
+			try
+			{
+				value_type vVar[] = { 1, 0 }, vResults[2];
+				ParserInt p;
+				p.DefineVar(_T("a"), vVar);
+				p.SetExpr(_T("1/a"));
+				p.Eval(vResults, 2);
+				iStat += 1;
+			}
+			catch (const ParserError& e)
+			{
+				iStat += (e.GetCode() != ecDIV_BY_ZERO) ? 1 : 0;
+			}
+
 			if (iStat == 0)
 				mu::console() << _T("passed") << endl;
 			else
