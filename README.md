@@ -63,6 +63,8 @@ Change Notes for Revision 2.4.0 (pre-release)
   - Issue https://github.com/beltoforion/muparser/pull/204: The constant _pi had only 12 decimal places when compiled with GCC or Clang.
   - Issue https://github.com/beltoforion/muparser/pull/207: The control characters 1 to 8 were ignored in expressions and control characters in string literals were accepted. Both are now rejected with ecINVALID_CHARACTERS_FOUND. Tabs and line breaks are still allowed.
   - Issue https://github.com/beltoforion/muparser/pull/208: ParserInt: The operator "<<" silently dropped bits if the result did not fit into an int (i.e. "65536 << 16" returned 0). It now throws ecDOMAIN_ERROR.
+  - The bulk mode no longer changes the number of OpenMP threads of the calling program. Previously it was limited to 16 for all following parallel regions of the program.
+  - A static library built with OpenMP can now be used with find_package(muparser). The client needs a compiler with OpenMP support, use -DENABLE_OPENMP=OFF to build muparser without it.
 
   Fixed Compiler Warnings and Errors:
   -----------

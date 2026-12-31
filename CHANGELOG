@@ -188,6 +188,12 @@ Rev 2.4.0: 10.11.2026
    * Fix for #209 (https://github.com/beltoforion/muparser/pull/209):
      SetDecSep, SetThousandsSep and ResetLocale created a locale that could refer to
      freed memory in wide character builds using libc++.
+   * The bulk mode no longer changes the number of OpenMP threads of the calling
+     program. Previously it was limited to 16 for all following parallel regions of
+     the program.
+   * A static library built with OpenMP can now be used with find_package(muparser).
+     The client needs a compiler with OpenMP support, use -DENABLE_OPENMP=OFF to
+     build muparser without it.
 
 
 Rev 2.3.5: 13.12.2024
