@@ -10,11 +10,11 @@ muparser - fast math parser library
 State of the project
 ===========================
 
-muparser is an open source project that has been actively developed and maintained since 2004. It is **stable** and **under active maintenance**. I consider it feature complete: bug fixes are always welcome, but there will be no new features.
-
 **Version 2.4 will be released soon.** It fixes many bugs and improves security and stability. The latest release candidate is [v2.4.0-rc4](https://github.com/beltoforion/muparser/releases/tag/v2.4.0-rc4). Please try it and [report any problems](https://github.com/beltoforion/muparser/issues).
 
-The version jump to 2.4 was only necessary because the binary interface changed: one of the bug fixes added a member variable to the bytecode class, which makes the parser object slightly larger. This only matters if you replace the shared library of a C++ program without recompiling the program. It is unlikely that this is a problem for most users, but recompiling is the safe choice. You should not need to change your source code.
+The version jump to 2.4 was necessary because of a minor change in the binary interface: one of the bug fixes added a member variable to the bytecode class, which makes the parser object slightly larger. This only matters if you replace the shared library of a C++ program without recompiling the program. It is unlikely that this is a problem for many users, but recompiling is the safe choice. You should not need to change your source code.
+
+muparser is an open source project that has been actively developed and maintained since 2004. It is **stable** and **under active maintenance**. But I consider it feature complete: bug fixes are always welcome, but there will be no new features and no extensions to existing features. 
 
 Over the years, muparser has accumulated a lot of ballast:
 
