@@ -211,7 +211,7 @@ namespace mu
 	{
 		std::lock_guard<std::mutex> lock(s_localeMutex);
 		char_type cThousandsSep = std::use_facet< change_dec_sep<char_type> >(s_locale).thousands_sep();
-		s_locale = std::locale(std::locale("C"), new change_dec_sep<char_type>(cDecSep, cThousandsSep));
+		s_locale = std::locale(std::locale::classic(), new change_dec_sep<char_type>(cDecSep, cThousandsSep));
 	}
 
 	//---------------------------------------------------------------------------
@@ -226,7 +226,7 @@ namespace mu
 	{
 		std::lock_guard<std::mutex> lock(s_localeMutex);
 		char_type cDecSep = std::use_facet< change_dec_sep<char_type> >(s_locale).decimal_point();
-		s_locale = std::locale(std::locale("C"), new change_dec_sep<char_type>(cDecSep, cThousandsSep));
+		s_locale = std::locale(std::locale::classic(), new change_dec_sep<char_type>(cDecSep, cThousandsSep));
 	}
 
 	//---------------------------------------------------------------------------
@@ -239,7 +239,7 @@ namespace mu
 	{
 		{
 			std::lock_guard<std::mutex> lock(s_localeMutex);
-			s_locale = std::locale(std::locale("C"), new change_dec_sep<char_type>('.'));
+			s_locale = std::locale(std::locale::classic(), new change_dec_sep<char_type>('.'));
 		}
 		SetArgSep(',');
 	}
