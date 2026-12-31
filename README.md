@@ -12,6 +12,8 @@ State of the project
 
 muparser is **stable** and **under active maintenance**. I consider it feature complete: bug fixes are always welcome, but there will be no new features.
 
+**Version 2.4 will be released soon.** It fixes many bugs and improves security and stability. The latest release candidate is [v2.4.0-rc4](https://github.com/beltoforion/muparser/releases/tag/v2.4.0-rc4). Please try it and [report any problems](https://github.com/beltoforion/muparser/issues).
+
 Over the years, muparser has accumulated a lot of ballast:
 
 - The support for string constants is half-baked.
