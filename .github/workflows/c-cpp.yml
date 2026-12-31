@@ -18,6 +18,10 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-latest, ubuntu-latest, macOS-latest]
+        openmp: ['OFF']
+        include:
+          - os: ubuntu-latest
+            openmp: 'ON'
 
     runs-on: ${{ matrix.os }}
 
@@ -29,7 +33,7 @@ jobs:
       run: |
         mkdir -p $CMAKE_BUILD_DIR
         cd  $CMAKE_BUILD_DIR
-        cmake -DENABLE_SAMPLES=ON -DENABLE_OPENMP=OFF -DENABLE_WIDE_CHAR=ON -DBUILD_SHARED_LIBS=ON ..
+        cmake -DENABLE_SAMPLES=ON -DENABLE_OPENMP=${{ matrix.openmp }} -DENABLE_WIDE_CHAR=ON -DBUILD_SHARED_LIBS=ON ..
         cmake --build .
 
     - name: Run Unit Test
