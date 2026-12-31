@@ -2023,11 +2023,10 @@ namespace mu
 #ifdef DEBUG_OMP_STUFF
 		int ct = 0;
 #endif
-		omp_set_num_threads(nMaxThreads);
 		std::exception_ptr pError;
 
 		const int chunkSize = std::max(nBulkSize/nMaxThreads, 1);
-#pragma omp parallel for schedule(static, chunkSize) private(nThreadID)
+#pragma omp parallel for schedule(static, chunkSize) private(nThreadID) num_threads(nMaxThreads)
 		for (i = 0; i < nBulkSize; ++i)
 		{
 			nThreadID = omp_get_thread_num();
