@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-label="New muparser pull requests per year, 2015 to 2026" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="720" height="340" rx="6" fill="#ffffff"/>
+<text x="16" y="28" font-size="16" font-weight="600" fill="#191919">New muparser pull requests per year</text>
+<text x="16" y="48" font-size="12" fill="#666666">86 pull requests on GitHub, as of December 31, 2026</text>
+<line x1="44" x2="704" y1="306.0" y2="306.0" stroke="#c2c2c2"/>
+<text x="36" y="310.0" font-size="12" fill="#666666" text-anchor="end">0</text>
+<line x1="44" x2="704" y1="260.4" y2="260.4" stroke="#e7e7e7"/>
+<text x="36" y="264.4" font-size="12" fill="#666666" text-anchor="end">10</text>
+<line x1="44" x2="704" y1="214.8" y2="214.8" stroke="#e7e7e7"/>
+<text x="36" y="218.8" font-size="12" fill="#666666" text-anchor="end">20</text>
+<line x1="44" x2="704" y1="169.2" y2="169.2" stroke="#e7e7e7"/>
+<text x="36" y="173.2" font-size="12" fill="#666666" text-anchor="end">30</text>
+<line x1="44" x2="704" y1="123.6" y2="123.6" stroke="#e7e7e7"/>
+<text x="36" y="127.6" font-size="12" fill="#666666" text-anchor="end">40</text>
+<line x1="44" x2="704" y1="78.0" y2="78.0" stroke="#e7e7e7"/>
+<text x="36" y="82.0" font-size="12" fill="#666666" text-anchor="end">50</text>
+<path d="M59.5 306.0V287.2Q59.5 283.2 63.5 283.2H79.5Q83.5 283.2 83.5 287.2V306.0Z" fill="#257de0"/>
+<text x="71.5" y="328" font-size="12" fill="#666666" text-anchor="middle">2015</text>
+<text x="126.5" y="328" font-size="12" fill="#666666" text-anchor="middle">2016</text>
+<path d="M169.5 306.0V296.3Q169.5 292.3 173.5 292.3H189.5Q193.5 292.3 193.5 296.3V306.0Z" fill="#257de0"/>
+<text x="181.5" y="328" font-size="12" fill="#666666" text-anchor="middle">2017</text>
+<path d="M224.5 306.0V250.7Q224.5 246.7 228.5 246.7H244.5Q248.5 246.7 248.5 250.7V306.0Z" fill="#257de0"/>
+<text x="236.5" y="239.7" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">13</text>
+<text x="236.5" y="328" font-size="12" fill="#666666" text-anchor="middle">2018</text>
+<path d="M279.5 306.0V305.4Q279.5 301.4 283.5 301.4H299.5Q303.5 301.4 303.5 305.4V306.0Z" fill="#257de0"/>
+<text x="291.5" y="328" font-size="12" fill="#666666" text-anchor="middle">2019</text>
+<path d="M334.5 306.0V273.5Q334.5 269.5 338.5 269.5H354.5Q358.5 269.5 358.5 273.5V306.0Z" fill="#257de0"/>
+<text x="346.5" y="328" font-size="12" fill="#666666" text-anchor="middle">2020</text>
+<path d="M389.5 306.0V282.6Q389.5 278.6 393.5 278.6H409.5Q413.5 278.6 413.5 282.6V306.0Z" fill="#257de0"/>
+<text x="401.5" y="328" font-size="12" fill="#666666" text-anchor="middle">2021</text>
+<path d="M444.5 306.0V296.3Q444.5 292.3 448.5 292.3H464.5Q468.5 292.3 468.5 296.3V306.0Z" fill="#257de0"/>
+<text x="456.5" y="328" font-size="12" fill="#666666" text-anchor="middle">2022</text>
+<path d="M499.5 306.0V296.3Q499.5 292.3 503.5 292.3H519.5Q523.5 292.3 523.5 296.3V306.0Z" fill="#257de0"/>
+<text x="511.5" y="328" font-size="12" fill="#666666" text-anchor="middle">2023</text>
+<path d="M554.5 306.0V300.9Q554.5 296.9 558.5 296.9H574.5Q578.5 296.9 578.5 300.9V306.0Z" fill="#257de0"/>
+<text x="566.5" y="328" font-size="12" fill="#666666" text-anchor="middle">2024</text>
+<path d="M609.5 306.0V305.4Q609.5 301.4 613.5 301.4H629.5Q633.5 301.4 633.5 305.4V306.0Z" fill="#257de0"/>
+<text x="621.5" y="328" font-size="12" fill="#666666" text-anchor="middle">2025</text>
+<path d="M664.5 306.0V123.0Q664.5 119.0 668.5 119.0H684.5Q688.5 119.0 688.5 123.0V306.0Z" fill="#257de0"/>
+<text x="676.5" y="112.0" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">41</text>
+<text x="676.5" y="328" font-size="12" fill="#666666" text-anchor="middle">2026</text>
+</svg>

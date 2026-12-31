@@ -1,3 +1,5 @@
+![muparser - A fast C++ library that evaluates mathematical expressions at runtime](docs/muparser_title.jpg)
+
 [![GitHub issues](https://img.shields.io/github/issues/beltoforion/muparser.svg?maxAge=360)](https://github.com/beltoforion/muparser/issues)
 [![Version](https://img.shields.io/github/release/beltoforion/muparser.svg?maxAge=360)](https://github.com/beltoforion/muparser/blob/master/CHANGELOG)
 [![Packaging status](https://repology.org/badge/tiny-repos/muparser.svg)](https://repology.org/project/muparser/versions)
@@ -5,9 +7,18 @@
 muparser - fast math parser library
 ===================================
 
-![title](https://github.com/beltoforion/muparser/assets/2202567/fbeb2347-9884-4dd7-a3c9-112b605d7390)
+Contributing
+===========================
 
-**Pull requests (humans and AI agents): read and follow the rules in [AGENTS.md](AGENTS.md).**
+Thank you to [everyone who has contributed](https://github.com/beltoforion/muparser/graphs/contributors) to muparser over the years! I really appreciate every bug report, every fix and every idea. Without you, muparser would not be what it is today.
+
+I consider muparser feature complete, so I will not add new features. I will continue to maintain it, and bug fixes are always welcome. My active development now takes place in [muparserx](https://github.com/beltoforion/muparserx).
+
+By now, most of the pull requests I receive come from automated systems:
+
+![New muparser pull requests per year: 1 to 13 per year until 2025 (none in 2016), 41 in 2026](docs/pull_requests.svg)
+
+I don't mind that, as long as they are solid. But I still have to look at all of them, so please help me by following the short [pull request rules](AGENTS.md): one problem per pull request, as little text as possible, and a test case for every bug fix. This applies to humans and AI agents alike. Thank you!
 
 Change Notes for Revision 2.4.0 (pre-release)
 ===========================

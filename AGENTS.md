@@ -1,5 +1,9 @@
 # Pull request rules
 
+**One problem per pull request.**
+
+muparser is feature complete: bug fixes only, no new features.
+
 Write as little text as possible and make it easy to read: short sentences,
 bullet points, code in backticks, no walls of text. Use this format:
 
