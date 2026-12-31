@@ -85,15 +85,21 @@ namespace mu
 #else
 		value_type fVal(0);
 
-		stringstream_type stream(a_szExpr);
+		// Read directly from the expression, a stringstream would copy the rest of it for every number
+		struct ExprBuf : std::basic_streambuf<char_type>
+		{
+			ExprBuf(char_type* s) { setg(s, s, s + traits_type::length(s)); }
+			int GetPos() const { return (int)(gptr() - eback()); }
+		} buf(const_cast<char_type*>(a_szExpr));
+
+		std::basic_istream<char_type> stream(&buf);
 		stream.imbue(Parser::GetLocale());
 		stream >> fVal;
-		stringstream_type::pos_type iEnd = stream.tellg(); // Position after reading
 
-		if (iEnd == (stringstream_type::pos_type) - 1)
+		if (!stream.good())
 			return 0;
 
-		*a_iPos += (int)iEnd;
+		*a_iPos += buf.GetPos();
 		*a_fVal = fVal;
 		return 1;
 #endif		
