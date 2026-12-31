@@ -245,7 +245,7 @@ namespace mu
 		if (pos == 0)
 			return 0;
 
-		unsigned iVal(0);
+		int iVal(0);
 
 		// New code based on streams for UNICODE compliance:
 		stringstream_type ss(buf.substr(0, pos));
