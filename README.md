@@ -43,17 +43,21 @@ By now, most of the pull requests I receive come from automated systems and they
 
 I don't mind that, as long as they are solid. But I still have to look at all of them, so please help me by following the short [pull request rules](AGENTS.md): one problem per pull request, as little text as possible, and a test case for every bug fix. This applies to humans and AI agents alike. Thank you!
 
+Change Notes for Revision 2.4.1 (in development)
+------------------------------------------------
+
+### Bug Fixes:
+  - Issue https://github.com/beltoforion/muparser/pull/213: log2() was inexact for some powers of two (i.e. "log2(536870912)" returned 29.000000000000004), because the quotient of two logarithms was rounded twice.
+
 Change Notes for Revision 2.4.0
 -------------------------------
 
   The release formerly planned as 2.3.6 is now 2.4.0, because the C++ ABI changed (see below).
 
-  ABI Change:
-  -----------
+### ABI Change:
   - The binary interface of the C++ classes changed (https://github.com/beltoforion/muparser/pull/188). Programs using the C++ interface of the shared library must be recompiled. The soname now includes the minor version (libmuparser.so.2.4); patch releases keep the binary interface, a new minor version may change it. The C API (muParserDLL.h) is not affected.
   
-  Changes:
-  -----------
+### Changes:
   - Issue https://github.com/beltoforion/muparser/issues/161: Added the function HasFun to query the existence of a function under a given name.
   - Issue https://github.com/beltoforion/muparser/issues/93: Added the functions cot() and coth().
   - Issue https://github.com/beltoforion/muparser/issues/164: The unary plus operator is no longer allowed in front of functions.
@@ -61,8 +65,7 @@ Change Notes for Revision 2.4.0
   - Issue https://github.com/beltoforion/muparser/pull/197: String literals are scanned in a single pass. Parsing a literal with many escaped quotes no longer takes quadratic time.
   - Issue https://github.com/beltoforion/muparser/pull/205: Numbers are read directly from the expression. Previously the remaining expression was copied once per number.
 
-  Security Fixes:
-  -----------
+### Security Fixes:
   - Issue https://github.com/beltoforion/muparser/issues/167: Add additional checks to eliminate possibility of access violations due to malformed expressions. I dont have test cases and do not know whether this issue was exploitable at all but fixing them made sense.
   - Issue https://github.com/beltoforion/muparser/issues/168: ClearConst() now also clears the internal string variable buffer (m_vStringVarBuf) to keep it in sync with the name-to-index map (m_StrVarDef). Previously stale entries accumulated across repeated ClearConst() calls.
   - Issue https://github.com/beltoforion/muparser/pull/170: Several memory safety, undefined behaviour and thread safety fixes, among them a use-after-free in mupRelease, exceptions crossing the C API boundary and data races on static buffers of the C API.
@@ -78,8 +81,7 @@ Change Notes for Revision 2.4.0
   - Issue https://github.com/beltoforion/muparser/pull/206: GetByteCode called after GetUsedVar returned bytecode referencing a dummy value of the parser if the expression has undefined variables. Evaluating it in another parser was a use-after-free. The bytecode is now empty in this case. Bytecode returned after a bulk mode evaluation had the environment of the previously evaluated expression.
   - Issue https://github.com/beltoforion/muparser/pull/209: SetDecSep, SetThousandsSep and ResetLocale created a locale that could refer to freed memory in wide character builds using libc++.
 
-  Bug Fixes:
-  -----------
+### Bug Fixes:
   - Issue https://github.com/beltoforion/muparser/issues/165: String constants used as function arguments were pushed twice into the internal string buffer.
   - Issue https://github.com/beltoforion/muparser/issues/173: Constant folding of "&&" and "||" compares the operands with zero instead of casting them to int. Results for fractional and out-of-range values now match the evaluation without optimizer.
   - Issue https://github.com/beltoforion/muparser/pull/175: A division by a constant zero was dropped from the bytecode when the optimizer was active (i.e. "asin(3/0)" returned 3). It is now evaluated at run time.
@@ -107,8 +109,7 @@ Change Notes for Revision 2.4.0
   - Issue https://github.com/beltoforion/muparser/pull/212: asinh() and acosh() returned inf for large arguments such as 1e200, because the square of the argument overflowed. asinh() also returned -inf for large negative arguments such as -100000000 and was inaccurate for small ones.
   - atanh() was inaccurate for small arguments (i.e. "atanh(1e-20)" returned 0), because 1+v was rounded.
 
-  Fixed Compiler Warnings and Errors:
-  -----------
+### Fixed Compiler Warnings and Errors:
   - Issue https://github.com/beltoforion/muparser/issues/160: Refacturing for better source code compatibility with Fil-C; needlessly "clever" code replaced with a more maintainable version.
     
 Change Notes for Revision 2.3.5

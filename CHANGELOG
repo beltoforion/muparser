@@ -13,6 +13,14 @@
 History:
 --------
 
+Rev 2.4.1: in development
+-------------------------
+  Fixes:
+   * Fix for #213 (https://github.com/beltoforion/muparser/pull/213):
+     log2() was inexact for some powers of two, i.e. "log2(536870912)" returned
+     29.000000000000004, because the quotient of two logarithms was rounded twice.
+
+
 Rev 2.4.0: 01.01.2027
 ---------------------
   The release formerly planned as 2.3.6 is now 2.4.0, because the C++ ABI
