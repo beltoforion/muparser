@@ -1497,6 +1497,11 @@ namespace mu
 			iStat += EqnTest(_T("rint(0.49999999999999994)"), 0, true);
 			iStat += EqnTest(_T("rint(4503599627370497)-4503599627370496"), 1, true);
 
+			// asinh/acosh must not overflow or cancel out for large arguments
+			iStat += EqnTest(_T("asinh(-100000000)"), -19.113827924512311, true);
+			iStat += EqnTest(_T("asinh(1e200)"), 461.21016577936911, true);
+			iStat += EqnTest(_T("acosh(1e200)"), 461.21016577936911, true);
+
 			iStat += EqnTest(_T("f0()"), 42, true);
 			iStat += EqnTest(_T("b^2"), 4, true);
 			iStat += EqnTest(_T("b^1"), 2, true);

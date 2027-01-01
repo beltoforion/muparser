@@ -127,8 +127,8 @@ namespace mu
 		static T Cosh(T v) { return cosh(v); }
 		static T Tanh(T v) { return tanh(v); }
 		static T Coth(T v) { return 1.0 / tanh(v); }
-		static T ASinh(T v) { return log(v + sqrt(v * v + 1)); }
-		static T ACosh(T v) { return log(v + sqrt(v * v - 1)); }
+		static T ASinh(T v) { return std::asinh(v); }
+		static T ACosh(T v) { return std::acosh(v); }
 		static T ATanh(T v) { return ((T)0.5 * log((1 + v) / (1 - v))); }
 		static T Log(T v) { return log(v); }
 		static T Log2(T v) { return log(v) / log((T)2); } // Logarithm base 2
