@@ -8,7 +8,7 @@ muparser - fast math parser library
 ===================================
 
 State of the project
-===========================
+--------------------
 
 **Version [2.4.0](https://github.com/beltoforion/muparser/releases/tag/v2.4.0) has been released.** It fixes many bugs and improves security and stability. Please [report any problems](https://github.com/beltoforion/muparser/issues).
 
@@ -31,7 +31,7 @@ The upcoming version 5 of muparserx will have an optional just in time compiler 
 Please take a look at [muparserx](https://github.com/beltoforion/muparserx), it may be the better solution for your project! There is however no need for you to migrate since muparser is not going away anytime soon. I will continue maintaining it.
 
 Contributing
-===========================
+------------
 
 Thank you to [everyone who has contributed](https://github.com/beltoforion/muparser/graphs/contributors) to muparser over the years! I really appreciate every bug report, every fix and every idea. Without you, muparser would not be what it is today.
 
@@ -44,7 +44,7 @@ By now, most of the pull requests I receive come from automated systems and they
 I don't mind that, as long as they are solid. But I still have to look at all of them, so please help me by following the short [pull request rules](AGENTS.md): one problem per pull request, as little text as possible, and a test case for every bug fix. This applies to humans and AI agents alike. Thank you!
 
 Change Notes for Revision 2.4.0
-===========================
+-------------------------------
 
   The release formerly planned as 2.3.6 is now 2.4.0, because the C++ ABI changed (see below).
 
@@ -112,63 +112,54 @@ Change Notes for Revision 2.4.0
   - Issue https://github.com/beltoforion/muparser/issues/160: Refacturing for better source code compatibility with Fil-C; needlessly "clever" code replaced with a more maintainable version.
     
 Change Notes for Revision 2.3.5
-===========================
+-------------------------------
 
-New Features:
------------
+### New Features:
 - added a rnd() function
   
-Fixed Compiler Warnings:
------------
+### Fixed Compiler Warnings:
 - Fix problem with IntelLLVM fast math
 
-Build System:  
-------------
+### Build System:
 - fix for https://github.com/beltoforion/muparser/issues/127 minimum required cmake version set to 3.15
 - fix for https://github.com/beltoforion/muparser/issues/132 example1 fails to builds on Windows with mingw gcc
 - fix for https://github.com/beltoforion/muparser/issues/147 Build failed with MSVC/C++20
 
 Change Notes for Revision 2.3.4  
-===========================
+-------------------------------
 
 Maintainance Release with updates of the cmake build system.
 
-Build System:  
-------------
+### Build System:
 - cmake is using OpenMP target and setting _UNICODE preprocessor definition
 
-Fixed Compiler Warnings:
------------
+### Fixed Compiler Warnings:
 - fix for https://github.com/beltoforion/muparser/issues/117 (sprintf deprecated)
 
 Change Notes for Revision 2.3.3  
-===========================
+-------------------------------
 To read the full documentation please go to: http://beltoforion.de/en/muparser.
 
 See Install.txt for installation
 
-Security Fixes:  
-------------
+### Security Fixes:
 The following new issues, discovered by oss-fuzz are fixed: 
 
 * https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=24167 (Abrt)
 * https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=24355 (Heap-buffer-overflow READ 8)
 * https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=25402 (Heap-buffer-overflow READ 8)
 
-Bugfixes:
------------
+### Bugfixes:
 * Fixed a couple of issues for building the C-Interface (muParserDLL.cpp/.h) with wide character support.
 * fix for https://github.com/beltoforion/muparser/issues/93
 * fix for https://github.com/beltoforion/muparser/issues/94
 * fix for https://github.com/beltoforion/muparser/issues/110; new expression size limit is 20000
 
-Fixed Compiler Warnings:
------------
+### Fixed Compiler Warnings:
 * Visual Studio: Disabled compiler warning 26812 (Prefer 'enum class' over 'enum') Use of plain old enums has not been deprecated and only MSVC is complaining. 
 * Visual Studio: Disabled compiler warning 4251 (... needs to have dll-interface to be used by clients of class ...)  For technical reason the DLL contains the class API and the DLL API. Just do not use the class API if you intent to share the dll accross windows versions. (The same is true for Linux but distributions do compile each application against their own library version anyway)
 
-Changes:
-------------
+### Changes:
 * Adding manual definitions to avoid potential issues with MSVC
 * Adding missing overrides
 * Added a new option "-DENABLE_WIDE_CHAR" to CMake for building muparser with wide character support
