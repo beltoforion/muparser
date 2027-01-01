@@ -28,7 +28,7 @@ The upcoming version 5 of muparserx will have an optional just in time compiler 
 
 ![Evaluations per second for 150 formulas: muparserx 5 is faster than muparser 2.4.0, muparserx 4 is slower](docs/muparserx_benchmark.png)
 
-Please take a look at [muparserx](https://github.com/beltoforion/muparserx), it may be the better solution for your project! There is however no need for you to migrate since muparser is not going away anytime soon. I will maintain it for years to come as i always have.
+Please take a look at [muparserx](https://github.com/beltoforion/muparserx), it may be the better solution for your project! There is however no need for you to migrate since muparser is not going away anytime soon. I will continue maintaining it.
 
 Contributing
 ===========================
