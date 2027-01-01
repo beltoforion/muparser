@@ -23,6 +23,8 @@ Rev 2.4.1: in development
      abs(-0) returned -0, i.e. "atan2(abs(-0),-1)" gave -pi instead of pi.
      The math functions now use the C++ standard library wherever this gives the
      same result.
+   * The integer parser rounded 0.49999999999999994 to 1 instead of 0, because
+     adding 0.5 was itself rounded.
 
 
 Rev 2.4.0: 01.01.2027

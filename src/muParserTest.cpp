@@ -884,6 +884,25 @@ namespace mu
 			iStat += ThrowTestInt(_T("65536 << 16"), ecDOMAIN_ERROR);
 			iStat += ThrowTestInt(_T("2147483647 << 1"), ecDOMAIN_ERROR);
 
+			// Largest double below 0.5: adding 0.5 rounds up to 1, so it must not be used for rounding
+			ParserTester::c_iCount++;
+			try
+			{
+				value_type fVal = 0.49999999999999994;
+				ParserInt p;
+				p.DefineVar(_T("a"), &fVal);
+				p.SetExpr(_T("abs(a)+abs(-a)"));
+				if (p.Eval() != 0)
+				{
+					mu::console() << _T("\n  fail: integer parser rounds 0.49999999999999994 to 1");
+					iStat += 1;
+				}
+			}
+			catch (...)
+			{
+				iStat += 1;
+			}
+
 			// A user defined operator name longer than the rest of the expression must not be
 			// compared against memory behind the end of the expression string. The length is
 			// varied so that the string buffer has no spare capacity for some of the iterations.

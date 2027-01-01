@@ -30,6 +30,7 @@
 #define MU_PARSER_INT_H
 
 #include "muParserBase.h"
+#include <cmath>
 #include <vector>
 
 
@@ -51,9 +52,8 @@ namespace mu
 	private:
 		static int Round(value_type v)
 		{
-			const double r = v + ((v >= 0) ? 0.5 : -0.5);
-			if (!(r > static_cast<double>(INT_MIN) - 1.0 &&
-			      r < static_cast<double>(INT_MAX) + 1.0))
+			const double r = std::round(v);
+			if (!(r >= static_cast<double>(INT_MIN) && r <= static_cast<double>(INT_MAX)))
 				throw ParserError(ecDOMAIN_ERROR);
 			return static_cast<int>(r);
 		}
