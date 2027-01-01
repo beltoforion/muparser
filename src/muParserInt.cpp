@@ -41,7 +41,7 @@ using namespace std;
 /** \brief Namespace for mathematical applications. */
 namespace mu
 {
-	value_type ParserInt::Abs(value_type v) { return (value_type)Round(fabs((double)v)); }
+	value_type ParserInt::Abs(value_type v) { return (value_type)Round(std::abs(v)); }
 	value_type ParserInt::Sign(value_type v) { return (Round(v) < 0) ? -1 : (Round(v) > 0) ? 1 : 0; }
 	value_type ParserInt::Ite(value_type v1, value_type v2,	value_type v3) { return (Round(v1) != 0) ? Round(v2) : Round(v3); }
 	value_type ParserInt::Add(value_type v1, value_type v2)
@@ -167,11 +167,7 @@ namespace mu
 		if (!a_iArgc)
 			throw ParserError(_T("too few arguments for function min."));
 
-		value_type fRes = a_afArg[0];
-		for (int i = 0; i < a_iArgc; ++i)
-			fRes = std::min(fRes, a_afArg[i]);
-
-		return fRes;
+		return *std::min_element(a_afArg, a_afArg + a_iArgc);
 	}
 
 
@@ -180,11 +176,7 @@ namespace mu
 		if (!a_iArgc)
 			throw ParserError(_T("too few arguments for function min."));
 
-		value_type fRes = a_afArg[0];
-		for (int i = 0; i < a_iArgc; ++i)
-			fRes = std::max(fRes, a_afArg[i]);
-
-		return fRes;
+		return *std::max_element(a_afArg, a_afArg + a_iArgc);
 	}
 
 

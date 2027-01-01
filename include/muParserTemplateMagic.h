@@ -32,6 +32,7 @@
 #include <algorithm>
 #include <random>
 #include <cmath>
+#include <numeric>
 #include "muParserError.h"
 
 
@@ -115,31 +116,31 @@ namespace mu
 	template<typename T>
 	struct MathImpl
 	{
-		static T Sin(T v) { return sin(v); }
-		static T Cos(T v) { return cos(v); }
-		static T Tan(T v) { return tan(v); }
-		static T Cot(T v) { return 1.0 / tan(v); }
-		static T ASin(T v) { return asin(v); }
-		static T ACos(T v) { return acos(v); }
-		static T ATan(T v) { return atan(v); }
-		static T ATan2(T v1, T v2) { return atan2(v1, v2); }
-		static T Sinh(T v) { return sinh(v); }
-		static T Cosh(T v) { return cosh(v); }
-		static T Tanh(T v) { return tanh(v); }
-		static T Coth(T v) { return 1.0 / tanh(v); }
+		static T Sin(T v) { return std::sin(v); }
+		static T Cos(T v) { return std::cos(v); }
+		static T Tan(T v) { return std::tan(v); }
+		static T Cot(T v) { return 1.0 / std::tan(v); }
+		static T ASin(T v) { return std::asin(v); }
+		static T ACos(T v) { return std::acos(v); }
+		static T ATan(T v) { return std::atan(v); }
+		static T ATan2(T v1, T v2) { return std::atan2(v1, v2); }
+		static T Sinh(T v) { return std::sinh(v); }
+		static T Cosh(T v) { return std::cosh(v); }
+		static T Tanh(T v) { return std::tanh(v); }
+		static T Coth(T v) { return 1.0 / std::tanh(v); }
 		static T ASinh(T v) { return std::asinh(v); }
 		static T ACosh(T v) { return std::acosh(v); }
 		static T ATanh(T v) { return std::atanh(v); }
-		static T Log(T v) { return log(v); }
+		static T Log(T v) { return std::log(v); }
 		static T Log2(T v) { return std::log2(v); }      // Logarithm base 2
-		static T Log10(T v) { return log10(v); }         // Logarithm base 10
-		static T Exp(T v) { return exp(v); }
-		static T Abs(T v) { return (v >= 0) ? v : -v; }
-		static T Sqrt(T v) { return sqrt(v); }
+		static T Log10(T v) { return std::log10(v); }         // Logarithm base 10
+		static T Exp(T v) { return std::exp(v); }
+		static T Abs(T v) { return std::abs(v); }
+		static T Sqrt(T v) { return std::sqrt(v); }
 		static T Rint(T v)
 		{
 			// Not floor(v + 0.5): the addition itself rounds, e.g. for 0.49999999999999994
-			T r = floor(v);
+			T r = std::floor(v);
 			return (v - r >= (T)0.5) ? r + 1 : r;
 		}
 		static T Sign(T v) { return (T)((v < 0) ? -1 : (v > 0) ? 1 : 0); }
@@ -161,9 +162,7 @@ namespace mu
 			if (!a_iArgc)
 				throw ParserError(_T("too few arguments for function sum."));
 
-			T fRes = 0;
-			for (int i = 0; i < a_iArgc; ++i) fRes += a_afArg[i];
-			return fRes;
+			return std::accumulate(a_afArg, a_afArg + a_iArgc, T(0));
 		}
 
 		static T Avg(const T *a_afArg, int a_iArgc)
@@ -171,9 +170,7 @@ namespace mu
 			if (!a_iArgc)
 				throw ParserError(_T("too few arguments for function avg."));
 
-			T fRes = 0;
-			for (int i = 0; i < a_iArgc; ++i) fRes += a_afArg[i];
-			return fRes / (T)a_iArgc;
+			return std::accumulate(a_afArg, a_afArg + a_iArgc, T(0)) / (T)a_iArgc;
 		}
 
 		static T Min(const T *a_afArg, int a_iArgc)
@@ -181,11 +178,7 @@ namespace mu
 			if (!a_iArgc)
 				throw ParserError(_T("too few arguments for function min."));
 
-			T fRes = a_afArg[0];
-			for (int i = 0; i < a_iArgc; ++i)
-				fRes = std::min(fRes, a_afArg[i]);
-
-			return fRes;
+			return *std::min_element(a_afArg, a_afArg + a_iArgc);
 		}
 
 		static T Max(const T *a_afArg, int a_iArgc)
@@ -193,10 +186,7 @@ namespace mu
 			if (!a_iArgc)
 				throw ParserError(_T("too few arguments for function max."));
 
-			T fRes = a_afArg[0];
-			for (int i = 0; i < a_iArgc; ++i) fRes = std::max(fRes, a_afArg[i]);
-
-			return fRes;
+			return *std::max_element(a_afArg, a_afArg + a_iArgc);
 		}
 
 

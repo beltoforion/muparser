@@ -48,6 +48,7 @@ Change Notes for Revision 2.4.1 (in development)
 
 ### Bug Fixes:
   - Issue https://github.com/beltoforion/muparser/pull/213: log2() was inexact for some powers of two (i.e. "log2(536870912)" returned 29.000000000000004), because the quotient of two logarithms was rounded twice.
+  - Issue https://github.com/beltoforion/muparser/pull/214: abs(-0) returned -0 (i.e. "atan2(abs(-0),-1)" gave -pi instead of pi). The math functions now use the C++ standard library wherever this gives the same result.
 
 Change Notes for Revision 2.4.0
 -------------------------------
