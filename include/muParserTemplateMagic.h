@@ -5,7 +5,7 @@
    |  Y Y  \  |  /  |_> > __ \|  | \/\___ \\  ___/|  | \/
    |__|_|  /____/|   __(____  /__|  /____  >\___  >__|
 		 \/      |__|       \/           \/     \/
-   Copyright (C) 2004 - 2026 Ingo Berg
+   Copyright (C) 2004 - 2027 Ingo Berg
 
 	Redistribution and use in source and binary forms, with or without modification, are permitted
 	provided that the following conditions are met:
@@ -129,7 +129,7 @@ namespace mu
 		static T Coth(T v) { return 1.0 / tanh(v); }
 		static T ASinh(T v) { return std::asinh(v); }
 		static T ACosh(T v) { return std::acosh(v); }
-		static T ATanh(T v) { return ((T)0.5 * log((1 + v) / (1 - v))); }
+		static T ATanh(T v) { return std::atanh(v); }
 		static T Log(T v) { return log(v); }
 		static T Log2(T v) { return log(v) / log((T)2); } // Logarithm base 2
 		static T Log10(T v) { return log10(v); }         // Logarithm base 10

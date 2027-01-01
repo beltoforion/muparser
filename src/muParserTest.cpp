@@ -5,7 +5,7 @@
    |  Y Y  \  |  /  |_> > __ \|  | \/\___ \\  ___/|  | \/
    |__|_|  /____/|   __(____  /__|  /____  >\___  >__|
 		 \/      |__|       \/           \/     \/
-   Copyright (C) 2004 - 2026 Ingo Berg
+   Copyright (C) 2004 - 2027 Ingo Berg
 
 	Redistribution and use in source and binary forms, with or without modification, are permitted
 	provided that the following conditions are met:
@@ -1501,6 +1501,10 @@ namespace mu
 			iStat += EqnTest(_T("asinh(-100000000)"), -19.113827924512311, true);
 			iStat += EqnTest(_T("asinh(1e200)"), 461.21016577936911, true);
 			iStat += EqnTest(_T("acosh(1e200)"), 461.21016577936911, true);
+
+			// atanh must not lose small arguments to the rounding error of 1+v
+			iStat += EqnTest(_T("atanh(1e-20)"), 1e-20, true);
+			iStat += EqnTest(_T("atanh(0.5)"), 0.54930614433405485, true);
 
 			iStat += EqnTest(_T("f0()"), 42, true);
 			iStat += EqnTest(_T("b^2"), 4, true);
