@@ -4,7 +4,7 @@
    |  Y Y  \  |  /  |_> > __ \|  | \/\___ \\  ___/|  | \/
    |__|_|  /____/|   __(____  /__|  /____  >\___  >__|
          \/      |__|       \/           \/     \/
-    Copyright (C) 2004 - 2026 Ingo Berg
+    Copyright (C) 2004 - 2027 Ingo Berg
 
 =======================================================================
     https://beltoforion.de/en/muparser
@@ -13,7 +13,7 @@
 History:
 --------
 
-Rev 2.4.0: 10.11.2026
+Rev 2.4.0: 01.01.2027
 ---------------------
   The release formerly planned as 2.3.6 is now 2.4.0, because the C++ ABI
   changed (see ABI below).
@@ -32,7 +32,9 @@ Rev 2.4.0: 10.11.2026
 
   Changes:
    * Fix for #161 (https://github.com/beltoforion/muparser/pull/161):
-     HasFun() function added to query the existance of a function under a given name.
+     HasFun() function added to query the existence of a function under a given name.
+   * Fix for #93 (https://github.com/beltoforion/muparser/issues/93):
+     Added the functions cot() and coth().
    * Fix for #164 (https://github.com/beltoforion/muparser/pull/164):
      Unary plus operator is no longer allowed in front of functions.
    * Fix for #153, #158 (https://github.com/beltoforion/muparser/pull/177):
@@ -202,6 +204,12 @@ Rev 2.4.0: 10.11.2026
    * Fix for #211 (https://github.com/beltoforion/muparser/pull/211):
      rint() returned 1 for 0.49999999999999994 and changed large odd integers such
      as 4503599627370497, because the addition in floor(v + 0.5) was rounded.
+   * Fix for #212 (https://github.com/beltoforion/muparser/pull/212):
+     asinh() and acosh() returned inf for large arguments such as 1e200, because
+     the square of the argument overflowed. asinh() also returned -inf for large
+     negative arguments such as -100000000 and was inaccurate for small ones.
+   * atanh() was inaccurate for small arguments, i.e. "atanh(1e-20)" returned 0,
+     because 1+v was rounded.
 
 
 Rev 2.3.5: 13.12.2024

@@ -10,7 +10,7 @@ muparser - fast math parser library
 State of the project
 ===========================
 
-**Version 2.4 will be released soon.** It fixes many bugs and improves security and stability. The latest release candidate is [v2.4.0-rc4](https://github.com/beltoforion/muparser/releases/tag/v2.4.0-rc4). Please try it and [report any problems](https://github.com/beltoforion/muparser/issues). 
+**Version [2.4.0](https://github.com/beltoforion/muparser/releases/tag/v2.4.0) has been released.** It fixes many bugs and improves security and stability. Please [report any problems](https://github.com/beltoforion/muparser/issues).
 
 The version jump to 2.4 was necessary because of a minor change in the binary interface: one of the bug fixes added a member variable to the bytecode class, which makes the parser object slightly larger. This only matters if you replace the shared library of a C++ program without recompiling the program. It is unlikely that this is a problem for many users, but recompiling is the safe choice. You should not need to change your source code.
 
@@ -43,10 +43,10 @@ By now, most of the pull requests I receive come from automated systems and they
 
 I don't mind that, as long as they are solid. But I still have to look at all of them, so please help me by following the short [pull request rules](AGENTS.md): one problem per pull request, as little text as possible, and a test case for every bug fix. This applies to humans and AI agents alike. Thank you!
 
-Change Notes for Revision 2.4.0 (pre-release)
+Change Notes for Revision 2.4.0
 ===========================
 
-  The current pre-release is [v2.4.0-rc4](https://github.com/beltoforion/muparser/releases/tag/v2.4.0-rc4). The release formerly planned as 2.3.6 is now 2.4.0, because the C++ ABI changed (see below).
+  The release formerly planned as 2.3.6 is now 2.4.0, because the C++ ABI changed (see below).
 
   ABI Change:
   -----------
@@ -54,8 +54,9 @@ Change Notes for Revision 2.4.0 (pre-release)
   
   Changes:
   -----------
-  - Issue https://github.com/beltoforion/muparser/issues/161: Add HasFun function added to query the existance of a function under a given name.
-  - Issue https://github.com/beltoforion/muparser/issues/93: Add cotangent function
+  - Issue https://github.com/beltoforion/muparser/issues/161: Added the function HasFun to query the existence of a function under a given name.
+  - Issue https://github.com/beltoforion/muparser/issues/93: Added the functions cot() and coth().
+  - Issue https://github.com/beltoforion/muparser/issues/164: The unary plus operator is no longer allowed in front of functions.
   - Issue https://github.com/beltoforion/muparser/issues/158: Add callback type multstrfun_type for functions taking a string constant followed by a variable number of numeric arguments (at least one), i.e. printf("x={0}, y={1}", a, b).
   - Issue https://github.com/beltoforion/muparser/pull/197: String literals are scanned in a single pass. Parsing a literal with many escaped quotes no longer takes quadratic time.
   - Issue https://github.com/beltoforion/muparser/pull/205: Numbers are read directly from the expression. Previously the remaining expression was copied once per number.
@@ -103,6 +104,8 @@ Change Notes for Revision 2.4.0 (pre-release)
   - A static library built with OpenMP can now be used with find_package(muparser). The client needs a compiler with OpenMP support, use -DENABLE_OPENMP=OFF to build muparser without it.
   - Issue https://github.com/beltoforion/muparser/pull/210: Bulk mode functions without numeric arguments could be defined but not called (i.e. "bulkidx()" was rejected with an unexpected parenthesis error). An empty argument list for a bulk mode function that needs arguments is now reported as ecTOO_FEW_PARAMS, as it is for other functions.
   - Issue https://github.com/beltoforion/muparser/pull/211: rint() returned 1 for 0.49999999999999994 and changed large odd integers such as 4503599627370497, because the addition in floor(v + 0.5) was rounded.
+  - Issue https://github.com/beltoforion/muparser/pull/212: asinh() and acosh() returned inf for large arguments such as 1e200, because the square of the argument overflowed. asinh() also returned -inf for large negative arguments such as -100000000 and was inaccurate for small ones.
+  - atanh() was inaccurate for small arguments (i.e. "atanh(1e-20)" returned 0), because 1+v was rounded.
 
   Fixed Compiler Warnings and Errors:
   -----------

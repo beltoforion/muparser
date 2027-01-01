@@ -5,7 +5,7 @@
    |  Y Y  \  |  /  |_> > __ \|  | \/\___ \\  ___/|  | \/
    |__|_|  /____/|   __(____  /__|  /____  >\___  >__|
 		 \/      |__|       \/           \/     \/
-   Copyright (C) 2004 - 2026 Ingo Berg
+   Copyright (C) 2004 - 2027 Ingo Berg
 
 	Redistribution and use in source and binary forms, with or without modification, are permitted
 	provided that the following conditions are met:
@@ -515,8 +515,8 @@ namespace mu
 	static const int MaxLenIdentifier = 100;
 	static const int MaxNestingDepth = 1000;
 
-	static const string_type ParserVersion = string_type(_T("2.4.0 (Development)"));
-	static const string_type ParserVersionDate = string_type(_T("20261110"));
+	static const string_type ParserVersion = string_type(_T("2.4.0 (Release)"));
+	static const string_type ParserVersionDate = string_type(_T("20270101"));
 } // end of namespace
 
 #if defined(_MSC_VER)
