@@ -1510,6 +1510,9 @@ namespace mu
 			iStat += EqnTest(_T("log2(8)==3"), 1, true);
 			iStat += EqnTest(_T("log2(536870912)==29"), 1, true);
 
+			// atan2 distinguishes +0 from -0 on the negative x-axis.
+			iStat += EqnTest(_T("atan2(abs(-0),-1)"), MathImpl<value_type>::CONST_PI, true);
+
 			iStat += EqnTest(_T("f0()"), 42, true);
 			iStat += EqnTest(_T("b^2"), 4, true);
 			iStat += EqnTest(_T("b^1"), 2, true);

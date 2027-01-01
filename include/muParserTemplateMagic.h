@@ -134,7 +134,12 @@ namespace mu
 		static T Log2(T v) { return std::log2(v); }      // Logarithm base 2
 		static T Log10(T v) { return log10(v); }         // Logarithm base 10
 		static T Exp(T v) { return exp(v); }
-		static T Abs(T v) { return (v >= 0) ? v : -v; }
+		static T Abs(T v)
+		{
+			if (v == 0)
+				return T(0);  // abs(-0) must return +0.
+			return (v >= 0) ? v : -v;
+		}
 		static T Sqrt(T v) { return sqrt(v); }
 		static T Rint(T v)
 		{
