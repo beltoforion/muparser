@@ -131,7 +131,7 @@ namespace mu
 		static T ACosh(T v) { return std::acosh(v); }
 		static T ATanh(T v) { return std::atanh(v); }
 		static T Log(T v) { return log(v); }
-		static T Log2(T v) { return log(v) / log((T)2); } // Logarithm base 2
+		static T Log2(T v) { return std::log2(v); }      // Logarithm base 2
 		static T Log10(T v) { return log10(v); }         // Logarithm base 10
 		static T Exp(T v) { return exp(v); }
 		static T Abs(T v) { return (v >= 0) ? v : -v; }

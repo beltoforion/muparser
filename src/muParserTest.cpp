@@ -1506,6 +1506,10 @@ namespace mu
 			iStat += EqnTest(_T("atanh(1e-20)"), 1e-20, true);
 			iStat += EqnTest(_T("atanh(0.5)"), 0.54930614433405485, true);
 
+			// log2 must be exact for powers of two
+			iStat += EqnTest(_T("log2(8)==3"), 1, true);
+			iStat += EqnTest(_T("log2(536870912)==29"), 1, true);
+
 			iStat += EqnTest(_T("f0()"), 42, true);
 			iStat += EqnTest(_T("b^2"), 4, true);
 			iStat += EqnTest(_T("b^1"), 2, true);
