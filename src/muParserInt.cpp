@@ -98,7 +98,7 @@ namespace mu
 		if (shift < 0 || shift >= (int)(sizeof(int) * 8))
 			throw ParserError(ecDOMAIN_ERROR);
 
-		return (int)((unsigned)Round(v1) >> shift);
+		return Round(v1) >> shift;
 	}
 
 	value_type ParserInt::Shl(value_type v1, value_type v2) 
