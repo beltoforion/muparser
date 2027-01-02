@@ -481,8 +481,7 @@ namespace mu
 		if (m_pTokenReader->GetArgSep() == std::use_facet<numpunct<char_type> >(GetLocale()).decimal_point())
 			Error(ecLOCALE);
 
-		// Check maximum allowed expression length. An arbitrary value small enough so i can debug expressions sent to me
-		if (a_sExpr.length() >= MaxLenExpression)
+		if (a_sExpr.length() > MaxLenExpression)
 			Error(ecEXPRESSION_TOO_LONG, 0, a_sExpr);
 
 		m_pTokenReader->SetFormula(a_sExpr + _T(" "));

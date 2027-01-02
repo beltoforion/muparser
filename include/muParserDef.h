@@ -271,7 +271,7 @@ namespace mu
 
 		ecIDENTIFIER_TOO_LONG = 36, ///< Thrown when an identifier with more then 255 characters is used.
 
-		ecEXPRESSION_TOO_LONG = 37, ///< Throw an exception if the expression has more than 10000 characters. (an arbitrary limit)
+		ecEXPRESSION_TOO_LONG = 37, ///< The expression exceeds MaxLenExpression characters.
 
 		ecINVALID_CHARACTERS_FOUND = 38,///< The expression or identifier contains invalid non printable characters
 
@@ -511,9 +511,9 @@ namespace mu
 	/** \brief Callback used for variable creation factory functions. */
 	typedef value_type* (*facfun_type)(const char_type*, void*);
 
-	static const int MaxLenExpression = 20000;
+	static const int MaxLenExpression = 20'000'000;
 	static const int MaxLenIdentifier = 100;
-	static const int MaxNestingDepth = 1000;
+	static const int MaxNestingDepth = 3'000;
 
 	static const string_type ParserVersion = string_type(_T("2.4.1 (Development)"));
 	static const string_type ParserVersionDate = string_type(_T("20270101"));

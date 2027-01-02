@@ -15,6 +15,10 @@ History:
 
 Rev 2.4.1: in development
 -------------------------
+  Changes:
+   * SetExpr now accepts up to 20,000,000 characters. The nesting limit for
+     parentheses and conditional operators increased from 1,000 to 3,000.
+
   Fixes:
    * Fix for #213 (https://github.com/beltoforion/muparser/pull/213):
      log2() was inexact for some powers of two, i.e. "log2(536870912)" returned
@@ -28,6 +32,9 @@ Rev 2.4.1: in development
    * Fix for #215 (https://github.com/beltoforion/muparser/pull/215)
      Right shifts in ParserInt now preserve the sign. In 2.4.0, "(-8) >> 1"
      returned 2147483644 instead of -4.
+   * Parsing long expressions with many variables or numbers took quadratic
+     time. The floating-point parser now reads only the characters it needs
+     to recognize a number and copies only the matched token.
 
 
 Rev 2.4.0: 01.01.2027

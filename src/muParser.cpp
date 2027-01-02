@@ -85,10 +85,21 @@ namespace mu
 #else
 		value_type fVal(0);
 
-		// Read directly from the expression, a stringstream would copy the rest of it for every number
+		// Read only what the stream asks for. Scanning for the end of the string
+		// at every possible number (including variables) takes quadratic time.
 		struct ExprBuf : std::basic_streambuf<char_type>
 		{
-			ExprBuf(char_type* s) { setg(s, s, s + traits_type::length(s)); }
+			ExprBuf(char_type* s) { setg(s, s, s); }
+
+			int_type underflow() override
+			{
+				if (*gptr() == 0)
+					return traits_type::eof();
+
+				setg(eback(), gptr(), gptr() + 1);
+				return traits_type::to_int_type(*gptr());
+			}
+
 			int GetPos() const { return (int)(gptr() - eback()); }
 		} buf(const_cast<char_type*>(a_szExpr));
 
